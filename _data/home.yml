@@ -29,10 +29,11 @@ hero:
   # Background video. Either put a short muted .mp4 in /assets/video/ and set video_file,
   # or set youtube_id to any YouTube video (it plays muted and loops).
   video_file: ""                 # e.g. /assets/video/flume-loop.mp4
-  youtube_id: "H4PGbmbSjgQ"
+  youtube_id: "zdBBJ-_ZkUA"
+  youtube_start: 20             # seconds into the video to start (and to loop back to)
   poster: /assets/images/2020/07/crop-0-0-1440-960-0-ISS027-E-16922_lrg.jpg   # shown while the video loads, and on phones in power-saving mode
-  caption: "Now playing: knickpoint erosion in the flume"
-  video_link: "/2025/07/03/dip-angle-controls-on-block-plucking-and-erosion-at-bedrock-knickpoints/"
+  caption: "Now playing: entrainment of an instrumented particle"
+  video_link: "https://www.youtube.com/watch?v=zdBBJ-_ZkUA"
   buttons:
     - { label: "Our research", url: "/research/", style: "dark" }
     - { label: "Join the group", url: "/research-opportunities/", style: "outline" }

@@ -11,7 +11,7 @@
         <source src="{{ h.video_file | relative_url }}" type="video/mp4">
       </video>
     {% elsif h.youtube_id and h.youtube_id != "" %}
-      <div class="hero-yt" data-youtube="{{ h.youtube_id }}" aria-hidden="true"></div>
+      <div class="hero-yt" data-youtube="{{ h.youtube_id }}" data-start="{{ h.youtube_start | default: 0 }}" aria-hidden="true"></div>
     {% endif %}
     <div class="hero-overlay">
       {% if h.caption %}<span class="pill">{{ h.caption }}</span>{% endif %}

@@ -31,17 +31,40 @@ document.documentElement.classList.add('js');
     }
   }
 
+  // YouTube background: uses the IFrame API so it can start at a set time
+  // and jump back to that time when the video ends.
+  var player = null;
   function startYT() {
     var id = yt.getAttribute('data-youtube');
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + id +
-      '?autoplay=1&mute=1&loop=1&playlist=' + id +
-      '&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3';
-    f.title = 'Background video';
-    f.allow = 'autoplay; encrypted-media; picture-in-picture';
-    f.tabIndex = -1;
-    f.addEventListener('load', function () { setTimeout(function () { f.classList.add('ready'); }, 1200); });
-    yt.appendChild(f);
+    var start = parseInt(yt.getAttribute('data-start') || '0', 10) || 0;
+    var holder = document.createElement('div');
+    yt.appendChild(holder);
+    function make() {
+      player = new YT.Player(holder, {
+        videoId: id,
+        host: 'https://www.youtube-nocookie.com',
+        playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1,
+                      disablekb: 1, iv_load_policy: 3, start: start, fs: 0 },
+        events: {
+          onReady: function (e) { e.target.mute(); e.target.seekTo(start, true); e.target.playVideo(); },
+          onStateChange: function (e) {
+            if (e.data === YT.PlayerState.PLAYING) { var f = yt.querySelector('iframe'); if (f) f.classList.add('ready'); }
+            if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(start, true); e.target.playVideo(); }
+          }
+        }
+      });
+      var f = yt.querySelector('iframe');
+      if (f) { f.tabIndex = -1; f.title = 'Background video'; }
+    }
+    if (window.YT && window.YT.Player) { make(); return; }
+    var prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function () { if (prev) prev(); make(); };
+    if (!document.getElementById('yt-api')) {
+      var tag = document.createElement('script');
+      tag.id = 'yt-api';
+      tag.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(tag);
+    }
   }
 
   if (yt && !reduce && !saveData) {
@@ -49,8 +72,9 @@ document.documentElement.classList.add('js');
     if (pauseBtn) {
       pauseBtn.hidden = false;
       pauseBtn.addEventListener('click', function () {
-        if (yt.firstChild) { yt.innerHTML = ''; pauseBtn.textContent = 'Play'; }
-        else { startYT(); pauseBtn.textContent = 'Pause'; }
+        if (!player || !player.getPlayerState) return;
+        if (player.getPlayerState() === YT.PlayerState.PLAYING) { player.pauseVideo(); pauseBtn.textContent = 'Play'; }
+        else { player.playVideo(); pauseBtn.textContent = 'Pause'; }
       });
     }
   }
