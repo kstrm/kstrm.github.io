@@ -16,4 +16,4 @@ Across all of our work, we aim to uncover fundamental processes, develop innovat
 
 {% include youtube.html id="2LaLC_-_Sto" title="PIV in the New River [Field]" %}
 
-More [Videos](https://vimeo.com/vtfluidsed) and [Images](https://www.instagram.com/vt.fluidsed/)
+More [Videos](https://www.youtube.com/@VTFluidSedDynamics) and [Images](https://www.instagram.com/vt.fluidsed/)
