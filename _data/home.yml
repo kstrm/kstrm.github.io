@@ -52,7 +52,7 @@ feed:
   title: "From the lab & field"
   count: 9          # how many pictures in the grid (newest news posts that have an image)
   news_count: 6     # how many headlines in the news list
-  skip_categories: ["People"]   # posts in these categories stay out of the picture grid (still listed under News)
+  skip_categories: []   # e.g. ["People"] keeps posts in those categories out of the picture grid (still listed under News)
   # To keep a single post out of the grid, add  hide_from_feed: true  to its front matter.
 
 # Picture for the "newest paper" block (optional)
