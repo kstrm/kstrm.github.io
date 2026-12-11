@@ -167,6 +167,14 @@ sitemap: false
           <label class="field">Volume, issue, pages <span class="muted">(optional, e.g. 62(5):e2025WR041519)</span>
             <input id="b-details">
           </label>
+          <div class="field">Picture for the homepage <span class="muted">(optional; shown only in the "Newest paper" box on the homepage, not on the Publications page)</span>
+            <div class="paper-pic">
+              <img id="b-img-thumb" alt="" hidden>
+              <button type="button" class="btn small" id="b-img-pick">Choose a picture</button>
+              <button type="button" class="btn ghost small" id="b-img-remove" hidden>Remove</button>
+              <input type="file" id="b-img-input" accept="image/*" hidden>
+            </div>
+          </div>
           <div class="field">Other buttons <span class="muted">(DOI, PDF, Video…)</span>
             <div id="b-links"></div>
             <button type="button" class="btn ghost small" id="b-addlink">+ Add a button</button>

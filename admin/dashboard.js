@@ -23,6 +23,7 @@
   var editingPost = null;     // {path} when editing an existing post
   var editingPaper = null;    // index of block when editing an existing paper
   var cover = '';             // chosen cover image path
+  var paperImg = null;        // {path, blob?, url} picture for the newest-paper box
 
   // ------------------------------------------------------------ helpers
   function esc(s) {
@@ -554,6 +555,7 @@
   function buildPub(p) {
     var L = ['- year: ' + p.year, '  title: ' + q(p.title), '  authors: ' + q(p.authors), '  journal: ' + q(p.journal)];
     if (p.details) L.push('  details: ' + q(p.details));
+    if (p.image) L.push('  image: ' + p.image);
     if (p.links.length) {
       L.push('  links:');
       p.links.forEach(function (k) { L.push('    - label: ' + q(k.label), '      url: ' + q(k.url)); });
@@ -591,8 +593,32 @@
     var at = 0;
     while (at < links.length && /^doi$/i.test(links[at].label)) at++;
     links.splice.apply(links, [at, 0].concat(extra));
-    return { year: $('b-year').value.trim(), title: $('b-title').value.trim(), authors: $('b-authors').value.trim(), journal: $('b-journal').value.trim(), details: $('b-details').value.trim(), links: links };
+    return { image: paperImg ? paperImg.path : '', year: $('b-year').value.trim(), title: $('b-title').value.trim(), authors: $('b-authors').value.trim(), journal: $('b-journal').value.trim(), details: $('b-details').value.trim(), links: links };
   }
+  function setPaperImg(img) {
+    paperImg = img;
+    $('b-img-thumb').hidden = !img;
+    if (img) $('b-img-thumb').src = img.url;
+    $('b-img-remove').hidden = !img;
+    $('b-img-pick').textContent = img ? 'Change picture' : 'Choose a picture';
+  }
+  $('b-img-pick').onclick = function () { $('b-img-input').click(); };
+  $('b-img-remove').onclick = function () { setPaperImg(null); };
+  $('b-img-input').onchange = function () {
+    var file = this.files[0];
+    this.value = '';
+    if (!file) return;
+    var o = nyParts(), folder = 'assets/images/' + o.year + '/' + o.month;
+    busy('Preparing picture…');
+    Promise.all([shrink(file), listDir(folder)]).then(function (r) {
+      busy();
+      var out = r[0], taken = r[1].map(function (f) { return f.name.toLowerCase(); });
+      var base = slugify(file.name.replace(/\.[^.]+$/, '')).slice(0, 50) || 'paper';
+      var name = base + out.ext, n = 2;
+      while (taken.indexOf(name) >= 0) name = base + '-' + (n++) + out.ext;
+      setPaperImg({ path: '/' + folder + '/' + name, blob: out.blob, url: URL.createObjectURL(out.blob) });
+    }).catch(function () { busy(); alert('Could not read that picture. If it is an iPhone HEIC photo, export it as JPEG first.'); });
+  };
   function normUrl(u) {
     u = String(u || '').trim();
     if (!u) return '';
@@ -612,6 +638,7 @@
     editingPaper = null;
     $('paper-form').reset();
     $('b-links').innerHTML = '';
+    setPaperImg(null);
     $('b-year').value = new Date().getFullYear();
     addLinkRow('DOI', '');
     $('paper-heading').textContent = 'New paper';
@@ -725,7 +752,9 @@
         if (old.title !== editingPaperTitle) throw new Error('The publications list changed since you opened it. Open the paper again and redo the edit.');
         parts.blocks[editingPaper] = buildPub(p);
       } else parts.blocks.unshift(buildPub(p));
-      return commit((wasEdit ? 'Update paper: ' : 'New paper: ') + p.title, [{ path: PUBS_FILE, text: joinPubs(parts) }]);
+      var files = [{ path: PUBS_FILE, text: joinPubs(parts) }];
+      if (paperImg && paperImg.blob) files.push({ path: paperImg.path.slice(1), blob: paperImg.blob });
+      return commit((wasEdit ? 'Update paper: ' : 'New paper: ') + p.title, files);
     }).then(function () {
       busy(); pubsText = null;
       resetPaper();
@@ -770,6 +799,7 @@
     editingPaper = i; editingPaperTitle = p.title;
     $('b-title').value = p.title || ''; $('b-authors').value = p.authors || ''; $('b-journal').value = p.journal || '';
     $('b-year').value = p.year || ''; $('b-details').value = p.details || '';
+    setPaperImg(p.image ? { path: p.image, url: p.image } : null);
     $('b-links').innerHTML = '';
     p.links.forEach(function (k) {
       var l = k.label.trim().toLowerCase();
