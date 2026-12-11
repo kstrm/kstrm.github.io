@@ -2,6 +2,14 @@
 document.documentElement.classList.add('js');
 
 (function () {
+  // Links that leave this website open in a new tab (applies to every page and post automatically).
+  // Links within the site, and email links, open as usual.
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    if (!/^https?:/i.test(a.href) || a.hostname === location.hostname) return;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+  });
+
   // Phone menu
   var btn = document.querySelector('.menu-toggle');
   var nav = document.getElementById('site-nav');
