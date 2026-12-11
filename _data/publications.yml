@@ -2,6 +2,15 @@
 # "links" is optional: add DOI, Data, Code, PDF, Video... buttons.
 
 - year: 2026
+  title: "Potential Release of Micro- and Nanoplastics from Stormwater Infrastructure."
+  authors: "Doti, B., Gray, A., Strom, K., and Foroutan, H."
+  journal: "ACS ES&T Water"
+  details: "6(6):3314-3327"
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.1021/acsestwater.6c00263"
+
+- year: 2026
   title: "Entrainment of muddy sediment from immobile gravel river beds."
   authors: "Schiller, B. and Strom, K."
   journal: "Water Resources Research"
