@@ -18,6 +18,7 @@ with a simple form, no GitHub editing needed:
   cover picture, and a "research project" switch for the Research page.
 - **New paper**: paste the paper's link, DOI, or title and the citation fills in
   by itself (from Crossref). Add links to the data and code, and they become buttons.
+  You can also add a picture that shows only in the homepage "Newest paper" box.
 - **All posts / All papers**: open any existing post or paper to fix or delete it.
 
 The first time, the page walks you through making a GitHub token (a key that only
