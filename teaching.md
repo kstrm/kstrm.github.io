@@ -5,6 +5,16 @@ heading: Courses
 intro: "Graduate and undergraduate courses in fluid mechanics, open channel flow, river mechanics, and modeling of environmental flows."
 ---
 
+<div class="callout" markdown="1">
+<span class="kicker">Self-paced · not an official Virginia Tech course</span>
+
+### Python for Water and Earth Science
+
+A free, self-paced online course from our group for getting started with scientific Python. It walks you through installing Python, running Jupyter notebooks in VS Code, and using NumPy, Matplotlib, pandas, and SciPy on real water and earth science problems. It also covers making figures for papers and keeping your work in Git and GitHub. Each module has short notes, a worked notebook, and practice exercises. It carries no credit and has no enrollment: work through it at your own pace.
+
+[Start the course →](https://fluidseddynamics.github.io/getting-started-with-python/){: .btn .dark}
+</div>
+
 ## CEE 5314: River Mechanics & Sediment Transport
 
 ![](/assets/images/2015/08/SandGravelMalaysia.jpg){: .side}
@@ -31,6 +41,8 @@ This course covers the basic mechanics of open channel flow. Topics covered incl
 ![](/assets/images/2020/07/Matrix.png){: .side}
 
 The purpose of this course is to introduce students to different ways in which flow and transport processes can be modeled in natural environments and to give students an opportunity to gain hands-on experience with coding and use of software such as HEC-RAS and Delft3D. The course is designed to give students a basic understanding of numerical approaches to modeling rivers and estuaries, and to expose students to different levels of model resolution and capabilities. The first half of the course covers basic finite difference theory applied to simple ODE and PDE settings with an emphasis on hands-on coding of simple flow and transport situations. The second half of the course focuses on modeling more complex environments with open-source or freely available computational resources. There are no graduate-level prerequisites for the course. However the course material will assume that students are familiar with the differential forms of the equations of motion and transport. This course material will be offered under a new course title in the future.
+
+Course materials, notes, and notebooks are online at [Modeling of Environmental Flows](https://kstrm.github.io/modeling-environmental-flows/).
 
 
 ## CEE 3304: Fluid Mechanics for CEE
