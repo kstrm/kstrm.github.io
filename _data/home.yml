@@ -24,7 +24,7 @@ sections:
 
 hero:
   kicker: "Virginia Tech · Civil & Environmental Engineering"
-  title: "Sediment, water, and the shape of rivers."
+  title: "Sediment, water, and the shaping of landscapes."
   text: "We study sediment transport, environmental hydraulics, and geomorphology in the lab and in the field. The group is led by Dr. Kyle Strom."
   # Background video. Either put a short muted .mp4 in /assets/video/ and set video_file,
   # or set youtube_id to any YouTube video (it plays muted and loops).
