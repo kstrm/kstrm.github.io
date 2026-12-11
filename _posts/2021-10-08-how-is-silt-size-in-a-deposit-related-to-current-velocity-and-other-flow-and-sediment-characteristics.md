@@ -6,7 +6,7 @@ image: /assets/images/2021/10/sortablesilt.jpg
 excerpt: "This is a question we tackled experimentally with Brian Romans and Andrew Parent for systems dominated by advective dispersal of sediment. Results of the study are presented in Culp et al. (2021). The figure below summarizes some of the main findings – showing how mean suspended grain size (d = etheta_m [microns]), current velocity set…"
 ---
 
-This is a question we tackled experimentally with [Brian Romans](http://www.vtsedsystems.org/?page_id=14) and Andrew Parent for systems dominated by advective dispersal of sediment. Results of the study are presented in Culp et al. (2021). The figure below summarizes some of the main findings – showing how mean suspended grain size (d = etheta_m [microns]), current velocity set the mean silt size in the deposit for different down current distances (presented here as scaled by current thickness, x/h).
+This is a question we tackled experimentally with [Brian Romans](https://geos.vt.edu/people/Everyone/Brian-Romans.html) and Andrew Parent for systems dominated by advective dispersal of sediment. Results of the study are presented in Culp et al. (2021). The figure below summarizes some of the main findings – showing how mean suspended grain size (d = etheta_m [microns]), current velocity set the mean silt size in the deposit for different down current distances (presented here as scaled by current thickness, x/h).
 
 Culp, J., Parent, A.M., Abolfazli, E., Strom, K. and Romans, B.W. (2021), Advective sorting of silt by currents: A laboratory study. *Sedimentology*. doi: <https://doi.org/10.1111/sed.12889>
 
