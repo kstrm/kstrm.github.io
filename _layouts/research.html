@@ -31,8 +31,11 @@ layout: default
     </div>
   </div>
 </section>
+{% assign body = content | strip %}
+{% if body != "" %}
 <div class="wrap page">
   <div class="prose">
     {{ content }}
   </div>
 </div>
+{% endif %}
