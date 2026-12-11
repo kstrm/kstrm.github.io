@@ -36,7 +36,6 @@ kramdown:
 timezone: America/New_York
 
 plugins:
-  - jekyll-feed
   - jekyll-sitemap
   - jekyll-seo-tag
 
