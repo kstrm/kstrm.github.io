@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
 </head>
-<body>
+<body data-separate-sites="{{ site.separate_sites | join: ',' }}">
   <a class="skip" href="#main">Skip to content</a>
   {% include header.html %}
   <main id="main">

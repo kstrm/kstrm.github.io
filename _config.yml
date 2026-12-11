@@ -22,6 +22,10 @@ social:
   - { label: "GitHub", url: "https://github.com/FluidSedDynamics" }
   - { label: "Google Scholar", url: "https://scholar.google.com/citations?user=y5vfRTwAAAAJ&hl=en" }
 
+# Other sites that live under this same address (e.g. course sites). Links to them open in a new tab.
+separate_sites:
+  - /modeling-environmental-flows/
+
 # Same address pattern as the old WordPress site, so old links keep working
 permalink: /:year/:month/:day/:title/
 
