@@ -9,7 +9,23 @@ Live site: https://kstrm.github.io (later: https://strom.cee.vt.edu)
 You can edit everything in the browser: open a file on github.com, click the
 pencil icon, make your change, and click **Commit changes**.
 
-## Common tasks
+## Dashboard (the easy way)
+
+Go to **https://kstrm.github.io/admin/** to add or edit news posts and papers
+with a simple form, no GitHub editing needed:
+
+- **New post**: title, text, photos (resized automatically), YouTube/Vimeo videos,
+  cover picture, and a "research project" switch for the Research page.
+- **New paper**: paste the paper's link, DOI, or title and the citation fills in
+  by itself (from Crossref). Add links to the data and code, and they become buttons.
+- **All posts / All papers**: open any existing post or paper to fix or delete it.
+
+The first time, the page walks you through making a GitHub token (a key that only
+lets it save to this repository). It is stored only in that browser. Everything the
+dashboard saves is a normal commit, so it can be undone from the GitHub history.
+The dashboard's files are in `admin/`.
+
+## Common tasks (by hand on GitHub)
 
 ### Add a news post
 1. Upload any pictures to `assets/images/` (use the **Add file → Upload files** button).

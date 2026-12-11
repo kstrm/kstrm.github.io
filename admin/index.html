@@ -1,0 +1,215 @@
+---
+layout: null
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Site dashboard · Fluid &amp; Sediment Dynamics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/admin/dashboard.css">
+</head>
+<body class="dash">
+  <header class="dash-top">
+    <div class="dash-wrap dash-top-inner">
+      <a class="brand" href="/">Fluid &amp; Sediment Dynamics <span>· dashboard</span></a>
+      <div class="dash-who" id="who"></div>
+    </div>
+    <nav class="dash-wrap dash-tabs" id="tabs" hidden>
+      <button data-tab="post" class="on">New post</button>
+      <button data-tab="paper">New paper</button>
+      <button data-tab="posts">All posts</button>
+      <button data-tab="papers">All papers</button>
+    </nav>
+  </header>
+
+  <main class="dash-wrap">
+    <div id="toast" class="toast" hidden></div>
+
+    <!-- ============ Connect ============ -->
+    <section id="view-connect" class="view" hidden>
+      <div class="card narrow">
+        <h1>Connect to GitHub</h1>
+        <p>This dashboard saves posts and papers straight to the website's GitHub repository. It needs a key (a "token") that lets it write to that one repository. You only do this once per computer.</p>
+        <ol class="steps">
+          <li><a id="token-link" target="_blank" rel="noopener">Open GitHub's new-token page</a>. The name, a one-year expiry, and the "Contents: Read and write" permission are filled in for you.</li>
+          <li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b>kstrm.github.io</b>.</li>
+          <li>Click <b>Generate token</b> at the bottom, copy it, and paste it here.</li>
+        </ol>
+        <label class="field">Token
+          <input id="token" type="password" autocomplete="off" placeholder="github_pat_…">
+        </label>
+        <label class="check"><input type="checkbox" id="remember" checked> Remember on this computer</label>
+        <div class="row"><button class="btn primary" id="connect">Connect</button></div>
+        <p class="muted small">The token is kept only in this browser. Use "Sign out" to remove it. If it expires, make a new one the same way.</p>
+      </div>
+    </section>
+
+    <!-- ============ New / edit post ============ -->
+    <section id="view-post" class="view" hidden>
+      <div class="split">
+        <form class="card" id="post-form" autocomplete="off">
+          <div class="head-row">
+            <h1 id="post-heading">New news post</h1>
+            <button type="button" class="btn ghost small" id="post-reset">Start over</button>
+          </div>
+          <label class="field">Title
+            <input id="p-title" required placeholder="Field trip to the New River">
+          </label>
+          <div class="grid2">
+            <label class="field">Date
+              <input id="p-date" type="date" required>
+            </label>
+            <div class="field">Address
+              <div class="url-preview" id="p-url"></div>
+            </div>
+          </div>
+
+          <fieldset class="field">
+            <legend>Kind of post</legend>
+            <div class="chips-pick" id="p-cats"></div>
+          </fieldset>
+
+          <div class="box">
+            <label class="check"><input type="checkbox" id="p-project"> This is a research project <span class="muted">(listed on the Research page)</span></label>
+            <label class="check indent"><input type="checkbox" id="p-active"> Active project <span class="muted">(adds an "Active" badge)</span></label>
+          </div>
+
+          <div class="field">Text
+            <div class="toolbar">
+              <button type="button" data-md="bold" title="Bold"><b>B</b></button>
+              <button type="button" data-md="italic" title="Italic"><i>I</i></button>
+              <button type="button" data-md="link" title="Link">Link</button>
+              <button type="button" data-md="heading" title="Heading">Heading</button>
+              <button type="button" data-md="list" title="Bullet list">• List</button>
+              <span class="sep"></span>
+              <button type="button" id="add-photos" class="accent">+ Photos</button>
+              <button type="button" id="add-video" class="accent">+ Video</button>
+              <input type="file" id="photo-input" accept="image/*" multiple hidden>
+            </div>
+            <textarea id="p-body" rows="14" placeholder="Write the post here. Leave an empty line between paragraphs.&#10;&#10;Photos and videos go where the cursor is. Type a caption on the line under a photo."></textarea>
+          </div>
+
+          <div class="field">Cover picture <span class="muted">(shown on the homepage, news list and Research page)</span>
+            <div class="covers" id="p-covers"><p class="muted small">Add a photo and it shows up here.</p></div>
+          </div>
+
+          <details class="more">
+            <summary>More options</summary>
+            <label class="field">Video for the play button <span class="muted">(YouTube or Vimeo link; puts a ▶ on the cover picture)</span>
+              <input id="p-video" placeholder="https://www.youtube.com/watch?v=…">
+            </label>
+            <label class="field">Short summary <span class="muted">(otherwise the first paragraph is used)</span>
+              <textarea id="p-excerpt" rows="2"></textarea>
+            </label>
+            <label class="check"><input type="checkbox" id="p-hide"> Keep this post out of the homepage photo grid</label>
+          </details>
+
+          <div class="row end">
+            <button type="button" class="btn danger" id="post-delete" hidden>Delete post</button>
+            <button type="submit" class="btn primary" id="post-save">Publish post</button>
+          </div>
+        </form>
+
+        <aside class="card preview-card">
+          <span class="kicker">Preview</span>
+          <h1 class="pv-title" id="pv-title"></h1>
+          <div class="prose" id="pv-body"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ New / edit paper ============ -->
+    <section id="view-paper" class="view" hidden>
+      <div class="split">
+        <form class="card" id="paper-form" autocomplete="off">
+          <div class="head-row">
+            <h1 id="paper-heading">New paper</h1>
+            <button type="button" class="btn ghost small" id="paper-reset">Start over</button>
+          </div>
+          <div class="box">
+            <label class="field">Paste the paper's link
+              <div class="row tight">
+                <input id="doi" placeholder="https://doi.org/10.1029/…, a journal page link, or the title">
+                <button type="button" class="btn primary" id="doi-go">Fill in</button>
+              </div>
+            </label>
+            <p class="muted small" id="doi-msg">Works with a journal link, a DOI, or the paper's title. Everything below is filled in for you; check it, then publish.</p>
+            <div class="grid2">
+              <label class="field">Link to the data <span class="muted">(optional)</span>
+                <input id="b-data" placeholder="https://github.com/FluidSedDynamics/…">
+              </label>
+              <label class="field">Link to the code <span class="muted">(optional)</span>
+                <input id="b-code" placeholder="https://github.com/…">
+              </label>
+            </div>
+          </div>
+          <label class="field">Title
+            <input id="b-title" required>
+          </label>
+          <label class="field">Authors <span class="muted">(e.g. Schiller, B. and Strom, K.)</span>
+            <input id="b-authors" required>
+          </label>
+          <div class="grid2">
+            <label class="field">Journal or book
+              <input id="b-journal" required>
+            </label>
+            <label class="field">Year
+              <input id="b-year" type="number" min="1990" max="2100" required>
+            </label>
+          </div>
+          <label class="field">Volume, issue, pages <span class="muted">(optional, e.g. 62(5):e2025WR041519)</span>
+            <input id="b-details">
+          </label>
+          <div class="field">Other buttons <span class="muted">(DOI, PDF, Video…)</span>
+            <div id="b-links"></div>
+            <button type="button" class="btn ghost small" id="b-addlink">+ Add a button</button>
+          </div>
+          <label class="check" id="b-newspost-wrap"><input type="checkbox" id="b-newspost"> Then start a news post about this paper</label>
+          <div class="row end">
+            <button type="button" class="btn danger" id="paper-delete" hidden>Delete paper</button>
+            <button type="submit" class="btn primary" id="paper-save">Publish paper</button>
+          </div>
+        </form>
+
+        <aside class="card preview-card">
+          <span class="kicker">Preview</span>
+          <p class="muted small" id="pv-paper-note">New papers go at the top of the Publications page and become the "Newest paper" on the homepage.</p>
+          <div class="pub-list"><article class="pub" id="pv-paper"></article></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ Lists ============ -->
+    <section id="view-posts" class="view" hidden>
+      <div class="card">
+        <div class="head-row">
+          <h1>All posts</h1>
+          <input id="posts-filter" class="filter" placeholder="Search…">
+        </div>
+        <ul class="list" id="posts-list"><li class="muted">Loading…</li></ul>
+      </div>
+    </section>
+
+    <section id="view-papers" class="view" hidden>
+      <div class="card">
+        <div class="head-row">
+          <h1>All papers</h1>
+          <input id="papers-filter" class="filter" placeholder="Search…">
+        </div>
+        <ul class="list" id="papers-list"><li class="muted">Loading…</li></ul>
+      </div>
+    </section>
+  </main>
+
+  <div class="overlay" id="busy" hidden><div class="spinner"></div><p id="busy-msg">Saving…</p></div>
+
+  <script src="/admin/dashboard.js"></script>
+</body>
+</html>
