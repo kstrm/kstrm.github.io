@@ -34,6 +34,22 @@ document.documentElement.classList.add('js');
   // YouTube background: uses the IFrame API so it can start at a set time
   // and jump back to that time when the video ends.
   var player = null;
+  // Size the video to fill the header box (like a photo set to "cover"),
+  // and slide it so the chosen part (data-focus, 0 = top, 100 = bottom) stays in view.
+  function fitYT() {
+    var f = yt && yt.querySelector('iframe');
+    if (!f) return;
+    var parts = (yt.getAttribute('data-shape') || '16:9').split(':');
+    var a = parseFloat(parts[0]) / parseFloat(parts[1]) || 16 / 9;
+    var focus = parseFloat(yt.getAttribute('data-focus') || '50') / 100;
+    var W = yt.clientWidth, H = yt.clientHeight;
+    var w = Math.max(W, H * a), h = w / a;
+    f.style.width = w + 'px';
+    f.style.height = h + 'px';
+    f.style.left = ((W - w) / 2) + 'px';
+    f.style.top = ((H - h) * focus) + 'px';
+  }
+  window.addEventListener('resize', fitYT);
   function startYT() {
     var id = yt.getAttribute('data-youtube');
     var start = parseInt(yt.getAttribute('data-start') || '0', 10) || 0;
@@ -55,6 +71,7 @@ document.documentElement.classList.add('js');
       });
       var f = yt.querySelector('iframe');
       if (f) { f.tabIndex = -1; f.title = 'Background video'; }
+      fitYT();
     }
     if (window.YT && window.YT.Player) { make(); return; }
     var prev = window.onYouTubeIframeAPIReady;

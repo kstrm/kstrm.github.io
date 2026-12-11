@@ -31,6 +31,9 @@ hero:
   video_file: ""                 # e.g. /assets/video/flume-loop.mp4
   youtube_id: "zdBBJ-_ZkUA"
   youtube_start: 20             # seconds into the video to start (and to loop back to)
+  video_shape: "4:3"            # shape of the video itself: "16:9" for most videos, "4:3" for older ones
+  video_focus: 100              # which part to show when the frame crops it: 0 = top, 50 = middle, 100 = bottom
+  frame_shape: "16 / 9"         # shape of the header box: "21 / 9" is wide and short, "16 / 9" or "3 / 2" shows more
   poster: /assets/images/2020/07/crop-0-0-1440-960-0-ISS027-E-16922_lrg.jpg   # shown while the video loads, and on phones in power-saving mode
   caption: "Now playing: entrainment of an instrumented particle"
   video_link: "https://www.youtube.com/watch?v=zdBBJ-_ZkUA"

@@ -5,13 +5,13 @@
   <p class="lead">{{ h.text }}</p>
 </section>
 <section class="hero-media wrap-wide">
-  <div class="hero-frame" style="background-image:url('{{ h.poster | relative_url }}')">
+  <div class="hero-frame" style="background-image:url('{{ h.poster | relative_url }}'); aspect-ratio: {{ h.frame_shape | default: '21 / 9' }}; background-position: center {{ h.video_focus | default: 50 }}%">
     {% if h.video_file and h.video_file != "" %}
-      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="{{ h.poster | relative_url }}" aria-hidden="true">
+      <video class="hero-video" style="object-position: center {{ h.video_focus | default: 50 }}%" autoplay muted loop playsinline preload="metadata" poster="{{ h.poster | relative_url }}" aria-hidden="true">
         <source src="{{ h.video_file | relative_url }}" type="video/mp4">
       </video>
     {% elsif h.youtube_id and h.youtube_id != "" %}
-      <div class="hero-yt" data-youtube="{{ h.youtube_id }}" data-start="{{ h.youtube_start | default: 0 }}" aria-hidden="true"></div>
+      <div class="hero-yt" data-youtube="{{ h.youtube_id }}" data-start="{{ h.youtube_start | default: 0 }}" data-shape="{{ h.video_shape | default: '16:9' }}" data-focus="{{ h.video_focus | default: 50 }}" aria-hidden="true"></div>
     {% endif %}
     <div class="hero-overlay">
       {% if h.caption %}<span class="pill">{{ h.caption }}</span>{% endif %}
