@@ -26,17 +26,42 @@ hero:
   kicker: "Virginia Tech · Civil & Environmental Engineering"
   title: "Sediment, water, and the shaping of landscapes."
   text: "We study sediment transport, environmental hydraulics, and geomorphology in the lab and in the field. The group is led by Dr. Kyle Strom."
-  # Background video. Either put a short muted .mp4 in /assets/video/ and set video_file,
-  # or set youtube_id to any YouTube video (it plays muted and loops).
-  video_file: ""                 # e.g. /assets/video/flume-loop.mp4
-  youtube_id: "zdBBJ-_ZkUA"
-  youtube_start: 20             # seconds into the video to start (and to loop back to)
-  video_shape: "4:3"            # shape of the video itself: "16:9" for most videos, "4:3" for older ones
-  video_focus: 100              # which part to show when the frame crops it: 0 = top, 50 = middle, 100 = bottom
+  # Background videos. They play muted, one after another, then start over.
+  # For each video:
+  #   youtube: the id after "v=" or "youtu.be/" in the YouTube link
+  #   start:   seconds into the video to begin
+  #   seconds: how long to show it before moving to the next one (leave out to play to the end)
+  #   shape:   "16:9" for most videos, "4:3" for older ones
+  #   focus:   which part to keep in view when the box crops it: 0 = top, 50 = middle, 100 = bottom
+  #   caption: the label shown on the video
+  # To use your own .mp4 file instead (one video), put it in /assets/video/ and set video_file.
+  videos:
+    - youtube: "zdBBJ-_ZkUA"
+      start: 20
+      shape: "4:3"
+      focus: 100
+      caption: "Entrainment of an instrumented particle"
+    - youtube: "UFF1bj3CznY"
+      start: 0
+      seconds: 25
+      shape: "16:9"
+      focus: 50
+      caption: "Channel dynamics on a cohesive fan"
+    - youtube: "fLRPE2NTSTY"
+      start: 0
+      seconds: 25
+      shape: "16:9"
+      focus: 50
+      caption: "Mud flocs in suspension, filmed with a GoPro"
+    - youtube: "cpny73p_I80"
+      start: 0
+      seconds: 25
+      shape: "16:9"
+      focus: 50
+      caption: "Sedimentation from a buoyant freshwater plume"
+  video_file: ""                # e.g. /assets/video/flume-loop.mp4 (used instead of the list above)
   frame_shape: "16 / 9"         # shape of the header box: "21 / 9" is wide and short, "16 / 9" or "3 / 2" shows more
   poster: /assets/images/2020/07/crop-0-0-1440-960-0-ISS027-E-16922_lrg.jpg   # shown while the video loads, and on phones in power-saving mode
-  caption: "Now playing: entrainment of an instrumented particle"
-  video_link: "https://www.youtube.com/watch?v=zdBBJ-_ZkUA"
   buttons:
     - { label: "Our research", url: "/research/", style: "dark" }
     - { label: "Join the group", url: "/research-opportunities/", style: "outline" }
