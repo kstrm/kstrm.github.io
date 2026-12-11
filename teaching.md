@@ -23,7 +23,7 @@ This course focuses on the transport of mass and momentum in natural fluid syste
 
 ![](/assets/images/2015/08/Mississippi-Atchafalaya.jpg){: .side}
 
-This course covers the basic mechanics of open channel flow. Topics covered include: energy and momentum principles, uniform flow, gradually varied flow, channel transitions, and unsteady flow. In all cases, we will first examine the physics and resulting governing equations of the application of interest, and then look at solution methods and practical calculations. Those taking the graduate listing of the course will have an additional independent project they must complete. **Image:** Google Earth image of the Mississippi and Atchafalaya rivers at the Old River Control structures; flow is from top to bottom ([more information on this section of the river](http://earthobservatory.nasa.gov/NaturalHazards/view.php?id=50824)).
+This course covers the basic mechanics of open channel flow. Topics covered include: energy and momentum principles, uniform flow, gradually varied flow, channel transitions, and unsteady flow. In all cases, we will first examine the physics and resulting governing equations of the application of interest, and then look at solution methods and practical calculations. Those taking the graduate listing of the course will have an additional independent project they must complete. **Image:** Google Earth image of the Mississippi and Atchafalaya rivers at the Old River Control structures; flow is from top to bottom.
 
 
 ## CEE 5984: Modeling of Environmental Flows

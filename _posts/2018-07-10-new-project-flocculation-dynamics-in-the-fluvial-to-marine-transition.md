@@ -7,7 +7,7 @@ image: /assets/images/2018/07/modis_mississippi_sed_lrg.jpg
 excerpt: "We are excited to announce that our collaborative proposal with Jeff Nittrouer of Rice University was recently funded by the Geomorphology and Land-use Dynamics program of NSF. The project will focus on changes that mud flocs under go as they move from the confined freshwater fluvial sections of the Mississippi River to the vertically stratified and…"
 ---
 
-We are excited to announce that our collaborative proposal with [Jeff Nittrouer](http://www.sedimentology.rice.edu/) of Rice University was recently funded by the Geomorphology and Land-use Dynamics program of NSF. The project will focus on changes that mud flocs under go as they move from the confined freshwater fluvial sections of the Mississippi River to the vertically stratified and laterally unconfined conditions in the Gulf of Mexico (see figure and abstract below).
+We are excited to announce that our collaborative proposal with Jeff Nittrouer of Rice University was recently funded by the Geomorphology and Land-use Dynamics program of NSF. The project will focus on changes that mud flocs under go as they move from the confined freshwater fluvial sections of the Mississippi River to the vertically stratified and laterally unconfined conditions in the Gulf of Mexico (see figure and abstract below).
 
 **Project Abstract**
 

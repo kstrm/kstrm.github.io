@@ -272,7 +272,7 @@
   title: "Sedimentation from buoyant muddy plumes in the presence of interface mixing: An experimental study."
   authors: "Rouhnia, M. and Strom, K."
   journal: "Journal of Geophysical Research: Oceans"
-  details: ". 122, 2652-2670"
+  details: "122, 2652-2670"
   links:
     - label: "DOI"
       url: "http://dx.doi.org/10.1002/2016JC012053"
@@ -281,7 +281,7 @@
   title: "Occurrence of bed load transport in the presence of stable clast."
   authors: "Sulaiman, M. S., Sinnakaudan, S. K., Ng, S. F., and Strom, K."
   journal: "International Journal of Sediment Research"
-  details: ". 32, 195-209"
+  details: "32, 195-209"
   links:
     - label: "DOI"
       url: "http://doi.org/10.1016/j.ijsrc.2017.02.005"
@@ -301,16 +301,13 @@
   title: "Comparison of avulsion cycles from subaerial and subaqueous fan experiments with supercritical channels."
   authors: "Hamilton, P., Strom, K., and Hoyal, D."
   journal: "SEPM Special Publication on Autogenic Dynamics and Self-Organization in Sedimentary Systems – Volume 106"
-  details: ". Eds. D. A. Budd, E. A. Hajek and S. J. Purkis, 122-131"
-  links:
-    - label: "SEPM Special Publication on Autogenic Dynamics and Self-Organization in Sedimentary Systems"
-      url: "http://geoscienceworld.org/content/autogenic-dynamics-and-self-organization-in-sedimentary-systems"
+  details: "Eds. D. A. Budd, E. A. Hajek and S. J. Purkis, 122-131"
 
 - year: 2016
-  title: "Experiments and modeling of density instabilities driven by interface shear and their influence on removal of sediment from buoyant plumes. in"
+  title: "Experiments and modeling of density instabilities driven by interface shear and their influence on removal of sediment from buoyant plumes."
   authors: "Rouhnia, M., Liu, X., and Strom, K."
   journal: "River Flow 2016"
-  details: ". Eds. G. Constantinescu, M. Garcia and D. Hanes. Taylor & Francis Group, 495-502"
+  details: "Eds. G. Constantinescu, M. Garcia and D. Hanes. Taylor & Francis Group, 495-502"
   links:
     - label: "DOI"
       url: "http://dx.doi.org/10.1201/9781315644479-79"
@@ -337,7 +334,7 @@
   title: "The Influence of a Salt Wedge Intrusion on Fluvial Suspended Sediment and the Implications for Sediment Transport to the Adjacent Coastal Ocean: A Study of the Lower Brazos River TX, USA."
   authors: "Carlin, J., Dellapenna, T., Strom, K. and Noll, C."
   journal: "Marine Geology"
-  details: ". 359, 134-147"
+  details: "359, 134-147"
   links:
     - label: "DOI"
       url: "http://dx.doi.org/10.1016/j.margeo.2014.11.001"
@@ -346,7 +343,7 @@
   title: "Non-invasive methods for hydraulic characterization of density currents with application to submarine fan experiments."
   authors: "Hamilton, P., Strom, K., and Hoyal, D."
   journal: "Journal of Hydraulic Engineering"
-  details: ". 141(1), 06014018"
+  details: "141(1), 06014018"
   links:
     - label: "DOI"
       url: "http://dx.doi.org/10.1061/(ASCE)HY.1943-7900.0000940"
@@ -355,7 +352,7 @@
   title: "Do changes in the size of mud flocs affect the acoustic backscatter values recorded by a Vector ADV?"
   authors: "Rouhnia, M., Keyvani, A., and Strom, K."
   journal: "Continental Shelf Research"
-  details: ". 84, 84-92"
+  details: "84, 84-92"
   links:
     - label: "DOI"
       url: "http://dx.doi.org/10.1016/j.csr.2014.05.015"
@@ -375,7 +372,7 @@
   title: "Application of Automated Grain Sizing Technique (AGS) for Bed Load Samples at Supply Limited Channel."
   authors: "Sulaiman, M.S., Sinnakaudan, S.K., Ng, S.F., and Strom, K."
   journal: "CATENA"
-  details: ". 121, 330-343"
+  details: "121, 330-343"
   links:
     - label: "DOI"
       url: "http://dx.doi.org/10.1016/j.catena.2014.05.013"
