@@ -1,0 +1,28 @@
+---
+title: People
+layout: default
+---
+<div class="wrap page">
+  <header class="page-head">
+    <span class="kicker">People</span>
+    <h1>The group</h1>
+    <p class="lead">We are always looking for undergraduate and graduate students interested in environmental hydraulics and sediment transport. <a href="{{ '/research-opportunities/' | relative_url }}">See openings</a>.</p>
+  </header>
+  {% for g in site.data.people %}
+  <section class="people-group">
+    <h2>{{ g.group }}</h2>
+    <div class="people-grid">
+      {% for p in g.people %}
+      <article class="person">
+        {% if p.photo %}<img src="{{ p.photo | relative_url }}" alt="Photo of {{ p.name }}" loading="lazy">{% else %}<span class="ph" aria-hidden="true">{{ p.name | slice: 0 }}</span>{% endif %}
+        <div>
+          <h3>{{ p.name }}</h3>
+          {% if p.role != "" %}<span class="role">{{ p.role }}</span>{% endif %}
+          {% if p.details %}<ul>{% for d in p.details %}<li>{{ d | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>

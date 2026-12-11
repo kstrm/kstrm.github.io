@@ -1,0 +1,38 @@
+---
+layout: default
+---
+<div class="wrap page">
+  <header class="page-head">
+    <span class="kicker">{{ page.kicker }}</span>
+    <h1>{{ page.heading }}</h1>
+    <p class="lead">{{ page.intro }}</p>
+  </header>
+</div>
+<section class="wrap areas-cards">
+  {% for a in site.data.home.areas %}
+  <article>
+    {% if a.image %}<img src="{{ a.image | relative_url }}" alt="" loading="lazy">{% endif %}
+    <span class="num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+    <h2>{{ a.title }}</h2>
+    <p>{{ a.text }}</p>
+  </article>
+  {% endfor %}
+</section>
+<section class="band">
+  <div class="wrap projects">
+    <div class="section-head big">
+      <h2>Projects</h2>
+      <span class="muted">From news posts tagged Project, newest first</span>
+    </div>
+    <div class="card-grid">
+      {% for post in site.tags.Project %}
+        {% include card.html post=post short_date=true %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<div class="wrap page">
+  <div class="prose">
+    {{ content }}
+  </div>
+</div>

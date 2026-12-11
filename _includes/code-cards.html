@@ -1,0 +1,9 @@
+<div class="code-grid">
+  {% for c in include.cards %}
+  <a class="code-card" href="{{ c.url }}">
+    <span class="kind"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6 3 12l5 6M16 6l5 6-5 6"/></svg>{{ c.kind }}</span>
+    <span class="t">{{ c.title }}</span>
+    <span class="d">{{ c.text }}</span>
+  </a>
+  {% endfor %}
+</div>

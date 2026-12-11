@@ -1,0 +1,37 @@
+---
+title: News
+layout: default
+---
+{% assign cats = "" | split: "" %}
+{% for c in site.categories %}{% assign cats = cats | push: c[0] %}{% endfor %}
+{% assign cats = cats | sort %}
+<div class="wrap page">
+  <header class="page-head">
+    <span class="kicker">News</span>
+    <h1>News from the lab and field</h1>
+    <p class="lead">Projects, papers, fieldwork, and people. Posts tagged Project also appear on the <a href="{{ '/research/' | relative_url }}">Research</a> page.</p>
+  </header>
+  <div class="filters" role="group" aria-label="Filter news">
+    <button type="button" class="on" data-filter="">All</button>
+    <button type="button" data-filter="Project">Projects</button>
+    {% for c in cats %}<button type="button" data-filter="{{ c }}">{{ c }}</button>{% endfor %}
+  </div>
+  {% assign byyear = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+  {% for y in byyear %}
+  <section class="news-year">
+    <h2>{{ y.name }}</h2>
+    <div class="news-rows">
+      {% for post in y.items %}
+      <a class="news-row" href="{{ post.url | relative_url }}" data-tags="{{ post.categories | join: ' ' }} {{ post.tags | join: ' ' }}">
+        <span class="thumb">{% if post.image %}<img src="{{ post.image | relative_url }}" alt="" loading="lazy">{% if post.video %}{% include play-icon.html %}{% endif %}{% endif %}</span>
+        <span class="body">
+          <span class="meta">{% include post-meta.html post=post %}</span>
+          <span class="t">{{ post.title }}</span>
+          {% if post.excerpt %}<span class="x">{{ post.excerpt | strip_html | truncatewords: 30 }}</span>{% endif %}
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>

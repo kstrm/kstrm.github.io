@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<div class="wrap page">
+  <header class="page-head">
+    {% if page.kicker %}<span class="kicker">{{ page.kicker }}</span>{% endif %}
+    <h1>{{ page.heading | default: page.title }}</h1>
+    {% if page.intro %}<p class="lead">{{ page.intro }}</p>{% endif %}
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+</div>

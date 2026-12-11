@@ -1,0 +1,82 @@
+# ------------------------------------------------------------
+# HOMEPAGE
+# The homepage is built from the blocks listed under "sections",
+# top to bottom. Reorder, delete or add lines to change it.
+#
+# Available blocks:
+#   hero        - headline + looping video
+#   areas       - the three research areas
+#   feed        - photo/video grid from the newest news posts, with a news list beside it (C6)
+#   news-cards  - three news cards with pictures instead of the grid (C5)
+#   paper       - newest paper (the first entry in _data/publications.yml)
+#   data-code   - open data and code cards
+#   join        - "Want to work with us?" box
+#
+# To switch to the simpler C5 layout, change "feed" to "news-cards".
+# ------------------------------------------------------------
+sections:
+  - hero
+  - areas
+  - feed
+  - paper
+  - data-code
+  - join
+
+hero:
+  kicker: "Virginia Tech · Civil & Environmental Engineering"
+  title: "Sediment, water, and the shape of rivers."
+  text: "We study sediment transport, environmental hydraulics, and geomorphology in the lab and in the field. The group is led by Dr. Kyle Strom."
+  # Background video. Either put a short muted .mp4 in /assets/video/ and set video_file,
+  # or set youtube_id to any YouTube video (it plays muted and loops).
+  video_file: ""                 # e.g. /assets/video/flume-loop.mp4
+  youtube_id: "H4PGbmbSjgQ"
+  poster: /assets/images/2020/07/crop-0-0-1440-960-0-ISS027-E-16922_lrg.jpg   # shown while the video loads, and on phones in power-saving mode
+  caption: "Now playing: knickpoint erosion in the flume"
+  video_link: "/2025/07/03/dip-angle-controls-on-block-plucking-and-erosion-at-bedrock-knickpoints/"
+  buttons:
+    - { label: "Our research", url: "/research/", style: "dark" }
+    - { label: "Join the group", url: "/research-opportunities/", style: "outline" }
+
+areas:
+  - title: "Sediment transport"
+    text: "How mud flocculates, settles, and deposits in rivers and estuaries, from the Mississippi to the lab."
+    image: /assets/images/2020/07/Min-20.jpg
+  - title: "Environmental hydraulics"
+    text: "Turbulence, plumes, and flow measurement, including instruments like the FlocARAZI camera and ADVs."
+    image: /assets/images/2022/01/IMG_2609.jpg
+  - title: "Geomorphology"
+    text: "Knickpoints, channel width, and bedforms in bedrock and gravel-bed rivers."
+    image: /assets/images/2025/10/IMG_4837.jpg
+
+feed:
+  title: "From the lab & field"
+  count: 9          # how many pictures in the grid (newest news posts that have an image)
+  news_count: 6     # how many headlines in the news list
+  skip_categories: ["People"]   # posts in these categories stay out of the picture grid (still listed under News)
+  # To keep a single post out of the grid, add  hide_from_feed: true  to its front matter.
+
+# Picture for the "newest paper" block (optional)
+paper_image: /assets/images/2018/01/Mud-gravel.jpg
+
+data_code:
+  title: "Open data & code"
+  text: "Most of our papers come with their data and code on GitHub."
+  cards:
+    - kind: "Instrument"
+      title: "FlocARAZI"
+      text: "Build instructions, code, and image processing for our in-situ floc camera."
+      url: "https://github.com/Floc-Imaging-and-Image-Processing"
+    - kind: "Code"
+      title: "ADV despiking"
+      text: "Kernel density algorithm for cleaning ADV velocity records."
+      url: "https://github.com/FluidSedDynamics/ADV-UKDE-Despiking"
+    - kind: "Data"
+      title: "Mississippi floc data"
+      text: "Floc size data from the lowermost Mississippi River."
+      url: "https://github.com/FlocData/Data-Osborn-et-al-Mississippi"
+
+join:
+  title: "Want to work with us?"
+  text: "We are always looking for undergraduate and graduate students interested in environmental hydraulics and sediment transport."
+  button: "See openings"
+  url: "/research-opportunities/"

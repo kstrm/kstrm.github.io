@@ -1,0 +1,12 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong>{{ site.title }}</strong> · Department of Civil &amp; Environmental Engineering, Virginia Tech<br>
+      {{ site.contact.name }} · {{ site.contact.office }} · <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>
+    </div>
+    <div class="footer-links">
+      {% for s in site.social %}<a href="{{ s.url }}">{{ s.label }}</a>{% endfor %}
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </div>
+  </div>
+</footer>

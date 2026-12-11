@@ -1,0 +1,13 @@
+{% assign p = site.data.publications.first %}
+{% assign doi = p.links | where: "label", "DOI" | first %}
+<section class="wrap paper-section">
+  <a class="paper-card" href="{% if doi %}{{ doi.url }}{% else %}{{ '/publications/' | relative_url }}{% endif %}">
+    {% assign img = p.image | default: site.data.home.paper_image %}
+    {% if img %}<img src="{{ img | relative_url }}" alt="" loading="lazy">{% endif %}
+    <span class="paper-text">
+      <span class="kicker">Newest paper · {{ p.journal }} · {{ p.year }}</span>
+      <span class="paper-title">{{ p.title | remove_last: "." }}</span>
+      <span class="paper-authors">{{ p.authors }}</span>
+    </span>
+  </a>
+</section>

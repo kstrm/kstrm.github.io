@@ -1,0 +1,8 @@
+{% assign d = site.data.home.data_code %}
+<section class="wrap data-section">
+  <div class="section-head big">
+    <div><h2>{{ d.title }}</h2><p>{{ d.text }}</p></div>
+    <a href="{{ '/data-code/' | relative_url }}">All data &amp; code →</a>
+  </div>
+  {% include code-cards.html cards=d.cards %}
+</section>

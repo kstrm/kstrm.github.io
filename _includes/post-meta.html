@@ -1,0 +1,2 @@
+{%- comment -%} date · Project/category label for a post {%- endcomment -%}
+{{ include.post.date | date: "%b %-d, %Y" }}{% if include.post.tags contains "Project" %} · Project{% elsif include.post.categories contains "Papers" %} · Paper{% elsif include.post.categories.first and include.post.categories.first != "News" %} · {{ include.post.categories.first }}{% endif %}

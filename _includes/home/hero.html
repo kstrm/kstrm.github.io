@@ -1,0 +1,27 @@
+{% assign h = site.data.home.hero %}
+<section class="hero wrap">
+  <span class="kicker">{{ h.kicker }}</span>
+  <h1>{{ h.title }}</h1>
+  <p class="lead">{{ h.text }}</p>
+</section>
+<section class="hero-media wrap-wide">
+  <div class="hero-frame" style="background-image:url('{{ h.poster | relative_url }}')">
+    {% if h.video_file and h.video_file != "" %}
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="{{ h.poster | relative_url }}" aria-hidden="true">
+        <source src="{{ h.video_file | relative_url }}" type="video/mp4">
+      </video>
+    {% elsif h.youtube_id and h.youtube_id != "" %}
+      <div class="hero-yt" data-youtube="{{ h.youtube_id }}" aria-hidden="true"></div>
+    {% endif %}
+    <div class="hero-overlay">
+      {% if h.caption %}<span class="pill">{{ h.caption }}</span>{% endif %}
+      {% if h.video_link %}<a class="pill dark" href="{{ h.video_link | relative_url }}">Watch full video</a>{% endif %}
+      <button class="pill pause" type="button" hidden>Pause</button>
+    </div>
+  </div>
+</section>
+{% if h.buttons %}
+<section class="wrap hero-buttons">
+  {% for b in h.buttons %}<a class="btn {{ b.style }}" href="{{ b.url | relative_url }}">{{ b.label }}</a>{% endfor %}
+</section>
+{% endif %}

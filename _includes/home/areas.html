@@ -1,0 +1,11 @@
+<section class="band">
+  <div class="wrap areas">
+    {% for a in site.data.home.areas %}
+    <div class="area">
+      <span class="num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+      <h2>{{ a.title }}</h2>
+      <p>{{ a.text }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>

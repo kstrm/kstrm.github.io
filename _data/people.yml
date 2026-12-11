@@ -1,0 +1,256 @@
+# People page. Move someone from "Current group" to "Past members" by cutting
+# and pasting their block. Photos go in /assets/images/people/ (square works best).
+
+- group: "Current Group"
+  people:
+    - name: "Kyle Strom"
+      role: "Professor"
+      photo: /assets/images/2020/07/Civil-Kyle-Strom-20180208-By-Peter-Means-1849-2.jpg
+      details:
+        - "Email: [strom@vt.edu](mailto:strom@vt.edu)"
+        - "Office: [Patton Hall](https://goo.gl/sqlwGt) 221D"
+        - "BS CEE Washington State University"
+        - "MS CEE Washington State University"
+        - "PhD CEE University of Iowa"
+        - "[Google Scholar](https://scholar.google.com/citations?user=y5vfRTwAAAAJ&hl=en)"
+        - "[ResearchGate](https://www.researchgate.net/profile/Kyle_Strom)"
+        - "[OSF](https://osf.io/u56v7/)"
+    - name: "Brandon Dillon"
+      role: "PhD Student"
+      photo: /assets/images/2020/07/DSC_3292.jpg
+      details:
+        - "Email: [bdillon@vt.edu](mailto:bdillon@vt.edu)"
+        - "BS Mechanical Engineering, Virginia Tech"
+        - "MS Mechanical Engineering, Virginia Tech"
+        - "Research Topic: Synthetic Turbulence and Initiation of Particle Motion"
+    - name: "Stefanny Vanegas Moncayo"
+      role: "MS Student"
+      photo: /assets/images/2025/03/Stefanny.jpg
+      details:
+        - "Email: [stefannyvm@vt.edu](mailto:stefannyvm@vt.edu)"
+        - "BS Civil Engineering, University of Cuenca, Ecuador"
+        - "Research Topic: Transport of mixed sands and gravel and resulting bed states"
+    - name: "Jack Vasquez Witt"
+      role: "MS Student"
+      photo: /assets/images/2025/03/Jack-Photo-1.jpg
+      details:
+        - "Email: [jackvasquezw@vt.edu](mailto:jackvasquezw@vt.edu)"
+        - "BS Civil Engineering, Pontifical Catholic University of Ecuador"
+        - "Research Topic: Transport of mixed sands and gravel and resulting bed states"
+
+- group: "Past Students and Postdocs"
+  people:
+    - name: "Kristin Chilton"
+      role: "NSF Earth Sciences Postdoctoral Fellow"
+      photo: /assets/images/2021/10/IMG_1314.jpg
+      details:
+        - "Email: [kchilton@vt.edu](mailto:kchilton@vt.edu)"
+        - "Office: Hancock Hall 111"
+        - "BS, Geology, University of Florida"
+        - "MS, Geosciences, Virginia Tech"
+        - "PhD, Geosciences, Virginia Tech"
+        - "[Google Scholar](https://scholar.google.com/citations?user=9ru4VOUAAAAJ&hl=en)"
+    - name: "Torrey Schwab"
+      role: "MS Student"
+      photo: /assets/images/2023/10/IMG_2969.jpg
+      details:
+        - "Email: [torreyschwab@vt.edu](mailto:torreyschwab@vt.edu)"
+        - "BS Civil and Environmental Engineering, Virginia Tech"
+        - "Research Topic: Vertical profile of floc sizes through the Mississippi River saltwedge"
+    - name: "Sam Kraus"
+      role: "MS Student"
+      photo: /assets/images/2023/05/Sam-copy.jpg
+      details:
+        - "Email: [samakraus@vt.edu](mailto:samakraus@vt.edu)"
+        - "BS Civil and Environmental Engineering, Virginia Tech"
+        - "Research Topic: Hydraulic stability of mounded chub nests"
+    - name: "Lailee Bottom"
+      role: "MS Student"
+      photo: /assets/images/2022/11/Lailee.jpg
+      details:
+        - "Email: [lailee@vt.edu](mailto:lailee@vt.edu)"
+        - "BS Civil Engineering, University of Central Florida"
+        - "Research Topic: Seasonality in the transport characteristics of mud in Appalachian streams"
+    - name: "Ted Balabanski"
+      role: "Undergraduate Student"
+      photo: /assets/images/2022/11/Ted-1.jpg
+      details:
+        - "Email: [lbalabanski3@vt.edu](mailto:lbalabanski3@vt.edu)"
+        - "Research Topic: Particle velocity in the viscous sublayer"
+    - name: "Brayden Schiller"
+      role: "MS Student"
+      photo: /assets/images/2023/05/IMG_4715.jpg
+      details:
+        - "Email: [braydens19@vt.edu](mailto:braydens19@vt.edu)"
+        - "BS Civil and Environmental Engineering, Virginia Tech"
+        - "Research Topic: Fine sediment in gravel-bed rivers"
+    - name: "Mikey Zedan"
+      role: "MS Student"
+      photo: /assets/images/2023/05/Mikey.jpg
+      details:
+        - "Email: [zedan3@vt.edu](mailto:zedan3@vt.edu)"
+        - "BS Civil and Environmental Engineering, Ohio State University"
+        - "Research Topic: Bedding plane orientation controls on plucking of bedrock."
+    - name: "Ehsan Abolfazli"
+      role: "PhD Student"
+      photo: /assets/images/2020/07/Ehsan_photo.jpg
+      details:
+        - "Email: [abolfazli@vt.edu](mailto:abolfazli@vt.edu)"
+        - "BS Mechanical Engineering, Sharif University of Technology"
+        - "MS Biomedical Engineering, Amirkabir University of Technology"
+        - "MS Oceanography, Louisiana State University"
+        - "Research Topic: Flocculation in the Fluvial to Marine Transition"
+    - name: "Tom Ashley"
+      role: "Postdoctoral Research Associate 2020-2022"
+      photo: /assets/images/2020/12/20200804_122447-2.jpg
+      details:
+        - "Email: [tcashley@vt.edu](mailto:tcashley@vt.edu)"
+        - "Office: Hancock Hall 111"
+        - "BA, Geology, Colorado College,"
+        - "PhD, Geology, University of Wyoming"
+        - "[website](https://tcashley.com/)"
+    - name: "Maureen Fuller"
+      role: "MS 2022"
+      photo: /assets/images/2021/10/IMG_0876.jpg
+      details:
+        - "Email: [MaureenFuller@vt.edu](mailto:MaureenFuller@vt.edu)"
+        - "BS Civil & Environmental Engineering, Virginia Tech"
+        - "Research Topic: Sediment Dynamics Associated with Mounded Bluehead Chub Nests"
+    - name: "Ryan Osborn"
+      role: "MS 2021"
+      photo: /assets/images/2020/07/IMG_5113.jpg
+      details:
+        - "Email: [rtosbor2@vt.edu](mailto:rtosbor2@vt.edu)"
+        - "MS Civil Engineering, Virginia Tech"
+        - "BS Engineering Mechanics, University of Illinois at Urbana-Champaign"
+        - "Thesis: The Development of an In-situ Mud Floc Microscope Imaging Device and In-situ Floc Observations from the Lowermost Mississippi River"
+    - name: "Annie Tkacik"
+      role: "MS 2021"
+      photo: /assets/images/2021/10/IMG_4828.jpg
+      details:
+        - "MS Civil Engineering, Virginia Tech"
+        - "BS Civil & Environmental Engineering, Virginia Tech"
+        - "Research Topic: Analysis of By-Size Class Bedload Transport Data Collected with PressureDifference Sediment Samplers"
+    - name: "Jeff Culp"
+      role: "MS 2019"
+      photo: /assets/images/2018/02/Jeffrey-Culp-Picture.jpg
+      details:
+        - "Email: [jeffculp@vt.edu](mailto:jeffculp@vt.edu)"
+        - "Thesis: Sorting of silt and clay in boundary flows"
+    - name: "Shantanu Bhide"
+      role: "MS 2019"
+      photo: /assets/images/2020/07/Shantanu_Image_04.jpg
+      details:
+        - "Email: [bhidesv@vt.edu](mailto:bhidesv@vt.edu)"
+        - "Thesis: Hyperpycnal river plunging"
+    - name: "Melissa Joye"
+      role: "BS 2019"
+      photo: /assets/images/2020/07/IMG_4969.jpg
+      details:
+        - "Email: [mellj97@vt.edu](mailto:mellj97@vt.edu)"
+        - "Research Topic: Temporal dynamics of mud accumulation and release in Stroubles Creek"
+    - name: "Rachel Kuprenas"
+      role: "MS 2018"
+      photo: /assets/images/2015/01/kuprenas_pic.jpg
+      details:
+        - "Email: [kuprenas@vt.edu](mailto:kuprenas@vt.edu)"
+        - "Thesis: Improvements to the Modeling of Average Floc Size in Turbulent Suspensions of Mud"
+    - name: "Duc Tran"
+      role: "PhD 2018"
+      photo: /assets/images/2015/01/Duc.jpg
+      details:
+        - "Email: [datran6@vt.edu](mailto:datran6@vt.edu)"
+        - "Website: [https://sites.google.com/vt.edu/ductran/home](https://sites.google.com/vt.edu/ductran/home)"
+        - "Dissertation: Experiments on the Transformation of Mud Flocs in Turbulent Suspensions"
+    - name: "B. Nilay İşcen"
+      role: "MS 2018"
+      photo: /assets/images/2015/01/Nilay.jpg
+      details:
+        - "Email: [niscen@vt.edu](mailto:niscen@vt.edu)"
+        - "Research Topic: Morphodynamic And Hydraulic Co-Evolution Of Cohesive Alluvial Fans"
+    - name: "Elizabeth Angel"
+      role: "MS 2018"
+      photo: /assets/images/2020/07/Liz.jpg
+      details:
+        - "Email: [eangel@vt.edu](mailto:eangel@vt.edu)"
+        - "BS Civil and Environmental Engineering, Virginia Tech"
+        - "Research Topic: Wave Drag"
+    - name: "Christian Mooneyham"
+      role: "MS 2016"
+      photo: /assets/images/2015/01/Christian.jpg
+      details:
+        - "Email: [cdmooney@vt.edu](mailto:cdmooney@vt.edu)"
+        - "Thesis: Large Interaction of Clay Wash Load with Gravel Beds"
+    - name: "Mohamad Rouhnia"
+      role: "PhD 2016"
+      photo: /assets/images/2015/01/Mohamad.jpg
+      details:
+        - "Email: [mohamadr@vt.edu](mailto:mohamadr@vt.edu)"
+        - "Dissertation: Vertical Transport of Sediment from Muddy Buoyant River Plumes in the Presence of Different Modes of Interfacial Instabilities"
+    - name: "Hossein Hosseiny"
+      role: "MS 2015"
+      photo: /assets/images/2015/01/Hossein_Guadalupe.jpg
+      details:
+        - "Thesis: Methodological Considerations in the Calculation of Effective Discharge: Application for the Trinity and Brazos Rivers"
+    - name: "Paul Hamilton"
+      role: "PhD 2015"
+      photo: /assets/images/2020/07/Photo-Oct-23-9-27-33-AM-1.jpg
+      details:
+        - "Dissertation: Autogenic Processes on Supercritical Submarine Fans"
+    - name: "Ali Keyvani"
+      role: "PhD 2013"
+      photo: /assets/images/2020/07/IMG_0287_2_2.jpg
+      details:
+        - "Dissertation: Flocculation Processes in Fluvial to Marine Transitions"
+    - name: "Mehrdad Salehi"
+      role: "PhD 2012"
+      photo: /assets/images/2020/07/IMG_0005_3.jpg
+      details:
+        - "Dissertation: Mud Transport in the Microtidal San Jacinto Estuary"
+    - name: "Ruosen Qian"
+      role: "MS 2011"
+      photo: /assets/images/2020/07/2.jpg
+      details:
+        - "Thesis: 1D Morphodynamic River Modeling with a Contraction Structure"
+    - name: "Remya Kumar"
+      role: "MS 2009"
+      photo: /assets/images/2020/07/IMG_1831_2.jpg
+      details:
+        - "Thesis: Settling Velocity and Floc Properties of Houston Ship Channel Sediment"
+
+- group: "Visiting Students & Scholars"
+  people:
+    - name: "Sunmin Choi"
+      role: "Visiting PhD Student 2/2022 – 7/2022"
+      photo: /assets/images/2023/05/IMG_2413.jpg
+      details:
+        - "Inha University, South Korea"
+        - "Department of Ocean Sciences"
+        - "Advisor: Ho Kyung Ha"
+    - name: "Oral Yagci"
+      role: "Visiting Scholar 2018-2019"
+      photo: /assets/images/2020/07/Oral.jpg
+      details:
+        - "Associate Professor"
+        - "Istanbul Technical University"
+        - "Civil Engineering Department"
+        - "Division of Hydraulics"
+        - "Email: [yagciora@itu.edu.tr](mailto:yagciora@itu.edu.tr)"
+        - "website [http://web.itu.edu.tr/~yagciora/](http://web.itu.edu.tr/~yagciora/)"
+    - name: "Mohammad Sofiyan"
+      role: "Visiting PhD Student Summer 2010"
+      photo: /assets/images/2015/01/IMGP2587.jpg
+      details:
+        - "Universiti Teknologi MARA (UiTM) Pulau Pinang, Malaysia."
+        - "Water Resources Engineering and Management Research Centre (WAREM)"
+        - "Advisor: Dr. Shanker Kumar Sinnakaudan"
+
+- group: "Other Undergraduate Students"
+  people:
+    - name: "Carlos Guerrero"
+      role: "BS Student"
+      photo: /assets/images/2020/07/Carlos.jpg
+    - name: "Colton Keene"
+      role: "BS Civil and Environmental Engineering, Virginia Tech"
+      photo: /assets/images/2020/07/Colton.jpg
+

@@ -1,0 +1,49 @@
+# ------------------------------------------------------------
+# Site settings. After changing this file, the site rebuilds
+# automatically on GitHub in about a minute.
+# ------------------------------------------------------------
+title: "Fluid & Sediment Dynamics"
+subtitle: "Strom Lab"
+description: >-
+  The Fluid & Sediment Dynamics research group at Virginia Tech studies
+  sediment transport, environmental hydraulics, and geomorphology.
+url: "https://kstrm.github.io"   # change to https://strom.cee.vt.edu once the VT CNAME is set
+baseurl: ""
+
+contact:
+  name: "Kyle Strom"
+  email: "strom@vt.edu"
+  office: "Patton Hall 221D, Blacksburg, VA 24061"
+  lab: "Baker Environmental Hydraulics Laboratory, 2901 Prosperity Road Suite E, Blacksburg, VA 24060"
+
+social:
+  - { label: "Instagram", url: "https://www.instagram.com/vt.fluidsed/" }
+  - { label: "Vimeo", url: "https://vimeo.com/vtfluidsed" }
+  - { label: "GitHub", url: "https://github.com/FluidSedDynamics" }
+  - { label: "Google Scholar", url: "https://scholar.google.com/citations?user=y5vfRTwAAAAJ&hl=en" }
+
+# Same address pattern as the old WordPress site, so old links keep working
+permalink: /:year/:month/:day/:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+timezone: America/New_York
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+defaults:
+  - scope: { path: "", type: "posts" }
+    values: { layout: "post" }
+  - scope: { path: "" }
+    values: { layout: "page" }
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

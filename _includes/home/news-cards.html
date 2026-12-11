@@ -1,0 +1,11 @@
+<section class="wrap cards-section">
+  <div class="section-head">
+    <h2>News</h2>
+    <a href="{{ '/news/' | relative_url }}">All news →</a>
+  </div>
+  <div class="card-grid">
+    {% for post in site.posts limit: 3 %}
+      {% include card.html post=post %}
+    {% endfor %}
+  </div>
+</section>

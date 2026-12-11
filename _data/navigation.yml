@@ -1,0 +1,9 @@
+# Top menu, in order. "highlight: true" shows the link in the accent color.
+- { title: "News", url: "/news/" }
+- { title: "Research", url: "/research/" }
+- { title: "Publications", url: "/publications/" }
+- { title: "People", url: "/people/" }
+- { title: "Teaching", url: "/teaching/" }
+- { title: "Facilities", url: "/facilities/" }
+- { title: "Data & Code", url: "/data-code/" }
+- { title: "Join us", url: "/research-opportunities/", highlight: true }

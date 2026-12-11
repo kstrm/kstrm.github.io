@@ -1,0 +1,536 @@
+# Publications, newest first. To add a paper, copy a block and paste it at the top.
+# "links" is optional: add DOI, Data, Code, PDF, Video... buttons.
+
+- year: 2026
+  title: "Entrainment of muddy sediment from immobile gravel river beds."
+  authors: "Schiller, B. and Strom, K."
+  journal: "Water Resources Research"
+  details: "62(5):e2025WR041519"
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.1029/2025WR041519"
+    - label: "Data"
+      url: "https://github.com/FluidSedDynamics/SchillerStrom2026"
+
+- year: 2025
+  title: "Dip angle controls on plucking susceptibility and knickpoint evolution in bedrock rivers."
+  authors: "Chilton, K. D., Zedan, M., Strom, K., and Shobe, C. M."
+  journal: "Geology"
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.1130/G53413.1"
+
+- year: 2025
+  title: "Lost in dune translation: The effects of aerobic microbial growth dynamics on hyporheic transport and reaction in the presence of moving riverbed dunes."
+  authors: "Lotts, W. S., Strom, K., Widdowson, M., Mendez III, E., and Hester, E. T."
+  journal: "Water Resources Research"
+  details: "61(9):e2025WR041045"
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.1029/2025WR041045"
+
+- year: 2025
+  title: "Simplified kernel density–based algorithm for despiking ADV data."
+  authors: "Kraus, S. A. and Strom, K."
+  journal: "Journal of Hydraulic Engineering"
+  details: "151(4):06025005"
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.1061/JHEND8.HYENG-14226"
+    - label: "Data & Code"
+      url: "https://github.com/FluidSedDynamics/ADV-UKDE-Despiking"
+
+- year: 2024
+  title: "Flocculation characteristics of suspended Mississippi River mud under variable turbulence, water and salt sources, and salinity: a laboratory study."
+  authors: "Abolfazli, E., Osborn, R., Dunne, K. B. J., Nittrouer, J. A., and Strom, K."
+  journal: "Frontiers in Earth Science"
+  details: "12"
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.3389/feart.2024.1268992"
+    - label: "Data"
+      url: "https://github.com/FlocData/Data-Abolfazli-et-al-Mississippi"
+
+- year: 2024
+  title: "Hydrodynamically-driven deposition of mud in river systems."
+  authors: "Dunne, K. B. J., Nittrouer, J. A., Abolfazli, E., Osborn, R., and Strom, K. B."
+  journal: "Geophysical Research Letters"
+  details: "51(4):e2023GL107174"
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.1029/2023GL107174"
+
+- year: 2024
+  title: "Quantifying mud settling velocity as a function of turbulence and salinity in a deltaic estuary."
+  authors: "McDonell, M., Strom, K., Nittrouer, J., and Mariotti, G."
+  journal: "Continental Shelf Research"
+  details: "273:105180"
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.1016/j.csr.2024.105180"
+
+- year: 2023
+  title: "The flocculation state of mud in the lowermost freshwater reaches of the Mississippi River: Spatial distribution of sizes, seasonal changes, and their impact on vertical concentration profiles."
+  authors: "Osborn, R., Dunne, K. B. J., Ashley, T., Nittrouer, J. A., and Strom, K."
+  journal: "Journal of Geophysical Research: Earth Surface"
+  details: "128(7):e2022JF006975"
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.1029/2022JF006975"
+    - label: "Data"
+      url: "https://github.com/FlocData/Data-Osborn-et-al-Mississippi"
+
+- year: 2023
+  title: "Salinity impacts on floc size and growth rate with and without natural organic matter."
+  authors: "Abolfazli, E. and Strom, K."
+  journal: "Journal of Geophysical Research: Oceans"
+  details: "128(7):e2022JC019255"
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.1029/2022JC019255"
+    - label: "Data"
+      url: "https://github.com/FlocData/Data-2022-Abolfazli-Strom"
+
+- year: 2024
+  title: "Effects of boundary hydraulics, dissolved oxygen, and dissolved organic carbon on growth and death dynamics of aerobic microbes in riverbed dune-induced hyporheic zones."
+  authors: "Monterroso, H., Widdowson, M. A., Lotts, W. S., Strom, K. B., and Hester, E. T."
+  journal: "Science of The Total Environment"
+  details: "906:167401"
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.1016/j.scitotenv.2023.167401"
+
+- year: 2022
+  title: "Does the threshold of sediment motion constrain the width of an incising laboratory river?"
+  authors: "Ashley, T. C., and Strom, K."
+  journal: "Geophysical Research Letters"
+  details: "49, e2022GL099718"
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.1029/2022GL099718"
+    - label: "Data"
+      url: "https://github.com/tashley/Relaxing-Channel-Data-and-Workflows"
+
+- year: 2022
+  title: "Reach-scale experiments on deposition process in vegetated channel: Suspended sediment capturing ability and backwater effect of instream plants."
+  authors: "Yagci, O., and Strom, K."
+  journal: "Journal of Hydrology"
+  details: "608, 127612"
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.1016/j.jhydrol.2022.127612"
+
+- year: 2022
+  title: "Deicing road salts may contribute to impairment of streambeds through alterations to sedimentation processes."
+  authors: "Abolfazli, E. and Strom, K."
+  journal: "ES&T Water"
+  details: "2(1), 148-155"
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.1021/acsestwater.1c00300"
+    - label: "Data"
+      url: "https://github.com/FlocData/Data-2021-Abolfazli-Strom"
+
+- year: 2021
+  title: "FlocARAZI: An in-situ, image-based profiling instrument for sizing solid and flocculated suspended sediment."
+  authors: "Osborn, R., Dillon, B., Tran, D., Abolfazli, E., Dunne, K. B. J., Nittrouer, J. A., & Strom, K."
+  journal: "Journal of Geophysical Research: Earth Surface"
+  details: "126, e2021JF006210"
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.1029/2021JF006210"
+    - label: "Data and build instructions"
+      url: "https://github.com/Floc-Imaging-and-Image-Processing/FlocARAZI"
+
+- year: 2021
+  title: "Advective sorting of silt by currents: A laboratory study."
+  authors: "Culp, J., Parent, A.M., Abolfazli, E., Strom, K. and Romans, B.W."
+  journal: "Sedimentology"
+  details: "68: 3116-3140"
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.1111/sed.12889"
+    - label: "Data"
+      url: "https://github.com/FluidSedDynamics/CulpEtal2021-Sedimentology"
+
+- year: 2021
+  title: "Bleed flow structure in the wake region of finite array of cylinders acting as an alternative supporting structure for foundation."
+  authors: "Yagci, O., Karabay, Ö. & Strom, K."
+  journal: "J. Ocean Eng. Mar. Energy"
+  details: "7, 379–403 (2021)"
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.1007/s40722-021-00208-9"
+
+- year: 2020
+  title: "The impacts of bioturbation by common marsh crabs on sediment erodibility: A laboratory flume investigation."
+  authors: "Farron, S., Hughes, Z., FitzGerald, D., and Strom, K."
+  journal: "Estuarine, Coastal and Shelf Science"
+  details: "238:106710"
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.1016/j.ecss.2020.106710"
+
+- year: 2020
+  title: "Effective discharge calculations: Comparison of classic methods with a morphodynamic model on a reach of the Po River (Italy). In Uijttewaal et al. (editors)"
+  authors: "Borhani, S., Hosseiny, H., and Strom, K."
+  journal: "River Flow 2020"
+  details: "pages 685–693. CRC Press"
+  links:
+    - label: "River Flow 2020 , pages 685–693"
+      url: "https://www.taylorfrancis.com/chapters/effective-discharge-calculations-comparison-classic-methods-morphodynamic-model-reach-po-river-italy-sanaz-borhani-hossein-hosseiny-kyle-strom/e/10.1201/b22619-97"
+
+- year: 2020
+  title: "Measuring suspended mud flocs in the laboratory: A comparison between two methods. In Uijttewaal et al. (editors)"
+  authors: "Abolfazli, E., Osborn, R., and Strom, K."
+  journal: "River Flow 2020"
+  details: "pages 814-819. CRC Press"
+  links:
+    - label: "River Flow 2020 , pages 814-819"
+      url: "https://www.taylorfrancis.com/chapters/measuring-suspended-mud-flocs-laboratory-comparison-two-methods-ehsan-abolfazli-ryan-osborn-kyle-strom/e/10.1201/b22619-114"
+
+- year: 2019
+  title: "Floc sizes and resuspension rates from fresh deposits: Influences of suspended sediment concentration, turbulence, and deposition time."
+  authors: "Tran, D. and Strom, K."
+  journal: "Estuarine, Coastal and Shelf Science"
+  details: "229:106397"
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.1016/j.ecss.2019.106397"
+
+- year: 2019
+  title: "On the Prediction of Uncertainty in a Sediment Provenance Model"
+  authors: "Ahmed, I., Karim, A. , Boutton, T.W., and Strom, K."
+  journal: "Research and Advances: Environmental Sciences"
+  details: "1, 45-60"
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.33513/RAES/1901-08"
+
+- year: 2018
+  title: "A shear‐limited flocculation model for dynamically predicting average floc size"
+  authors: "Kuprenas, R., D. Tran, and K. Strom."
+  journal: "Journal of Geophysical Research Oceans"
+  details: "123, 6736–6752"
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.1029/2018JC014154"
+    - label: "Data"
+      url: "https://github.com/FluidSedDynamics/KuprenasEtal2018"
+
+- year: 2018
+  title: "Automated quantitative image analysis for ex vivo metastasis assays reveals differing lung composition requirements for metastasis suppression by KISS1."
+  authors: "Young, E. , Strom, K., Tsue, A., Usset, J., MacPherson, S., McGuire, J., and Welch, D."
+  journal: "Clinical & Experimental Metastasis,"
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.1007/s10585-018-9882-1"
+
+- year: 2018
+  title: "How do changes in suspended sediment concentration alone influence the size of mud flocs under steady turbulent shearing?"
+  authors: "Tran, D., Kuprenas, R., and Strom, K."
+  journal: "Continental Shelf Research"
+  details: "158, 1-14"
+  links:
+    - label: "DOI"
+      url: "https://doi.org/10.1016/j.csr.2018.02.008"
+    - label: "Data"
+      url: "https://github.com/FlocData/Data-2018-TranEtal-CSR"
+
+- year: 2018
+  title: "Deposition of Suspended Clay to Open and Sand-Filled Framework Gravel Beds in a Laboratory Flume."
+  authors: "Mooneyham, C. and Strom, K."
+  journal: "Water Resources Research,"
+  details: "54, 323-344"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1002/2017WR020748"
+    - label: "Data"
+      url: "https://github.com/FluidSedDynamics/MooneyhamStrom2018-WRR"
+
+- year: 2017
+  title: "Linking hydraulic properties in supercritical submarine distributary channels to depositional-lobe geometry."
+  authors: "Hamilton, P., Gaillot, G., Strom, K., Fedele, J., and Hoyal, D."
+  journal: "Journal of Sedimentary Research"
+  details: "87, 935-950"
+  links:
+    - label: "DOI"
+      url: "http://jsedres.geoscienceworld.org/content/87/9/935"
+
+- year: 2017
+  title: "Suspended clays and silts: Are they independent or dependent fractions when it comes to settling in a turbulent suspension?"
+  authors: "Tran, D. and Strom, K."
+  journal: "Continental Shelf Research"
+  details: "138, 81-94"
+  links:
+    - label: "DOI"
+      url: "http://doi.org/10.1016/j.csr.2017.02.011"
+    - label: "Data"
+      url: "https://github.com/FlocData/Data-2017-TranEtal"
+
+- year: 2017
+  title: "Sedimentation from buoyant muddy plumes in the presence of interface mixing: An experimental study."
+  authors: "Rouhnia, M. and Strom, K."
+  journal: "Journal of Geophysical Research: Oceans"
+  details: ". 122, 2652-2670"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1002/2016JC012053"
+
+- year: 2017
+  title: "Occurrence of bed load transport in the presence of stable clast."
+  authors: "Sulaiman, M. S., Sinnakaudan, S. K., Ng, S. F., and Strom, K."
+  journal: "International Journal of Sediment Research"
+  details: ". 32, 195-209"
+  links:
+    - label: "DOI"
+      url: "http://doi.org/10.1016/j.ijsrc.2017.02.005"
+
+- year: 2016
+  title: "Flocculation in a decaying shear field and its implications for mud removal in near-field river mouth discharges"
+  authors: "Strom, K., and A. Keyvani"
+  journal: "Journal of Geophysical Research: Oceans,"
+  details: "121, 2142-2162"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1002/2015JC011169"
+    - label: "Data"
+      url: "https://github.com/FlocData/Data-2016-Strom-Keyvani"
+
+- year: 2016
+  title: "Comparison of avulsion cycles from subaerial and subaqueous fan experiments with supercritical channels."
+  authors: "Hamilton, P., Strom, K., and Hoyal, D."
+  journal: "SEPM Special Publication on Autogenic Dynamics and Self-Organization in Sedimentary Systems – Volume 106"
+  details: ". Eds. D. A. Budd, E. A. Hajek and S. J. Purkis, 122-131"
+  links:
+    - label: "SEPM Special Publication on Autogenic Dynamics and Self-Organization in Sedimentary Systems"
+      url: "http://geoscienceworld.org/content/autogenic-dynamics-and-self-organization-in-sedimentary-systems"
+
+- year: 2016
+  title: "Experiments and modeling of density instabilities driven by interface shear and their influence on removal of sediment from buoyant plumes. in"
+  authors: "Rouhnia, M., Liu, X., and Strom, K."
+  journal: "River Flow 2016"
+  details: ". Eds. G. Constantinescu, M. Garcia and D. Hanes. Taylor & Francis Group, 495-502"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1201/9781315644479-79"
+
+- year: 2015
+  title: "Sedimentation from flocculated suspensions in the presence of settling-driven gravitational interface instabilities"
+  authors: "Rouhnia, M., and K. Strom"
+  journal: "Journal of Geophysical Research: Oceans"
+  details: "120, 6384–6404"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1002/2015JC010750"
+
+- year: 2015
+  title: "Hydraulic and sediment transport properties of autogenic avulsion cycles on submarine fans with supercritical distributaries."
+  authors: "Hamilton, P., Strom, K., and Hoyal, D."
+  journal: "Journal of Geophysical Research: Earth Surface"
+  details: "120, 1369–1389"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1002/2014JF003414"
+
+- year: 2015
+  title: "The Influence of a Salt Wedge Intrusion on Fluvial Suspended Sediment and the Implications for Sediment Transport to the Adjacent Coastal Ocean: A Study of the Lower Brazos River TX, USA."
+  authors: "Carlin, J., Dellapenna, T., Strom, K. and Noll, C."
+  journal: "Marine Geology"
+  details: ". 359, 134-147"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1016/j.margeo.2014.11.001"
+
+- year: 2015
+  title: "Non-invasive methods for hydraulic characterization of density currents with application to submarine fan experiments."
+  authors: "Hamilton, P., Strom, K., and Hoyal, D."
+  journal: "Journal of Hydraulic Engineering"
+  details: ". 141(1), 06014018"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1061/(ASCE)HY.1943-7900.0000940"
+
+- year: 2014
+  title: "Do changes in the size of mud flocs affect the acoustic backscatter values recorded by a Vector ADV?"
+  authors: "Rouhnia, M., Keyvani, A., and Strom, K."
+  journal: "Continental Shelf Research"
+  details: ". 84, 84-92"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1016/j.csr.2014.05.015"
+
+- year: 2014
+  title: "Influence of cycles of high and low turbulent shear on the growth rate and equilibrium size of mud flocs."
+  authors: "Keyvani, A. and Strom, K."
+  journal: "Marine Geology,"
+  details: "354, 1-14"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1016/j.margeo.2014.04.010"
+    - label: "Data"
+      url: "https://github.com/FlocData/Data-2014-Keyvani-Strom"
+
+- year: 2014
+  title: "Application of Automated Grain Sizing Technique (AGS) for Bed Load Samples at Supply Limited Channel."
+  authors: "Sulaiman, M.S., Sinnakaudan, S.K., Ng, S.F., and Strom, K."
+  journal: "CATENA"
+  details: ". 121, 330-343"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1016/j.catena.2014.05.013"
+
+- year: 2014
+  title: "Benthic control upon the morphology of transported fine sediments in a low-gradient stream."
+  authors: "Fox, J., Ford, W., Strom, K., Villarini, G., and Meehan, M."
+  journal: "Hydrologic Processes,"
+  details: "28(11): 3776-3788"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1002/hyp.9928"
+
+- year: 2013
+  title: "Autogenic Incision-Backfilling Cycles and Lobe Formation During the Growth of Alluvial Fans with Supercritical Distributaries."
+  authors: "Hamilton, P., Strom, K., and Hoyal, D."
+  journal: "Sedimentology"
+  details: "60(6): 1498-1525"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1111/sed.12046"
+
+- year: 2013
+  title: "A fully-automated image processing technique to improve measurement of suspended particles and flocs by removing out-of-focus objects."
+  authors: "Keyvani, A. and Strom, K."
+  journal: "Computers & Geosciences"
+  details: "52, 189-198"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1016/j.cageo.2012.08.018"
+
+- year: 2012
+  title: "Measurement of critical shear stress for mud mixtures in the San Jacinto estuary under different wave and current combinations."
+  authors: "Salehi, M. and Strom, K."
+  journal: "Continental Shelf Research"
+  details: "47, 78-92"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1016/j.csr.2012.07.004"
+
+- year: 2012
+  title: "The use of the fractals to quantify the morphology of cluster microforms."
+  authors: "Papanicolaou, A. N, Tsakiris, A. G., and Strom, K."
+  journal: "Geomorphology"
+  details: "139-140, 91-108"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1016/j.geomorph.2011.10.007"
+
+- year: 2011
+  title: "An explicit full-range settling velocity equation for mud flocs."
+  authors: "Strom, K. and Keyvani, A."
+  journal: "Journal of Sedimentary Research"
+  details: "81(12), 921-934"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.2110/jsr.2011.62"
+
+- year: 2011
+  title: "Using velocimeter signal to noise ratio as a surrogate measure of suspended mud concentration."
+  authors: "Salehi, M. and Strom, K."
+  journal: "Continental Shelf Research"
+  details: "30(9), 1020-1032"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1016/j.csr.2011.03.008"
+
+- year: 2010
+  title: "Floc properties and settling velocity of San Jacinto estuary mud under variable shear and salinity conditions."
+  authors: "Kumar, R. G., Strom, K. B., and Keyvani, A."
+  journal: "Continental Shelf Research"
+  details: "30(20), 2067-2081"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1016/j.csr.2010.10.006"
+
+- year: 2010
+  title: "Comparison of automated photo grain sizing to standard pebble count methods."
+  authors: "Strom, K. B., Kuhns, R. D., and Lucas, H.L."
+  journal: "Journal of Hydraulic Engineering"
+  details: "136(8), 461-473"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1061/(ASCE)HY.1943-7900.0000198"
+    - label: "Code"
+      url: "https://github.com/FluidSedDynamics/AGS-StromEtal2010"
+
+- year: 2009
+  title: "A predictive model for reach scale morphology classification in mountain streams using multilayer perceptron methods."
+  authors: "Altunkaynak, A. and Strom, K. B."
+  journal: "Water Resources Research"
+  details: "45, W12501"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1029/2009WR008055"
+
+- year: 2009
+  title: "Occurrence of cluster microforms in mountain rivers."
+  authors: "Strom, K. B. and Papanicolaou, A. N."
+  journal: "Earth Surface Processes and Landforms"
+  details: "34(1):88-98"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1002/esp.1693"
+
+- year: 2008
+  title: "Morphological characterization of cluster microforms."
+  authors: "Strom, K. B. and Papanicolaou, A. N."
+  journal: "Sedimentology"
+  details: "55(1):137-153"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1111/j.1365-3091.2007.00895.x"
+
+- year: 2007
+  title: "ADV measurements around a cluster microform in a shallow mountain stream."
+  authors: "Strom, K. B. and Papanicolaou, A. N."
+  journal: "Journal of Hydraulic Engineering"
+  details: "133(12):1379-1389"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1061/(ASCE)0733-9429(2007)133:12(1379)"
+
+- year: 2007
+  title: "Flow heterogeneity over a 3D cluster microform: a laboratory and numerical investigation."
+  authors: "Strom, K. B., Papanicolaou, A. N., and Constantinescu, G. S."
+  journal: "Journal of Hydraulic Engineering"
+  details: "133(3):273-287"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1061/(ASCE)0733-9429(2007)133:3(273)"
+
+- year: 2005
+  title: "Case study: Bed stability around the East caisson of the Tacoma Narrows Bridge."
+  authors: "Strom, K. B. and Papanicolaou, A. N."
+  journal: "Journal of Hydraulic Engineering"
+  details: "131(2):75-84"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1061/(ASCE)0733-9429(2005)131:2(75)"
+
+- year: 2004
+  title: "Microforms in gravel bed rivers: Formation, disintegration, and effects on bedload transport."
+  authors: "Strom, K. B., Papanicolaou, A. N., Evangelopoulos, N., and Odeh, M."
+  journal: "Journal of Hydraulic Engineering"
+  details: "130(6):554-567"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1061/(ASCE)0733-9429(2004)130:6(554)"
+
+- year: 2003
+  title: "The role of sediment specific gravity and availability on cluster evolution."
+  authors: "Papanicolaou, A. N., Strom, K. B., Schuyler, A., and Talebbeydokhti, N."
+  journal: "Earth Surface Processes and Landforms"
+  details: "28(1):69-86"
+  links:
+    - label: "DOI"
+      url: "http://dx.doi.org/10.1002/esp.427"

@@ -1,0 +1,7 @@
+{% assign post = include.post %}
+<a class="card" href="{{ post.url | relative_url }}">
+  {% if post.image %}<span class="card-img"><img src="{{ post.image | relative_url }}" alt="" loading="lazy">{% if post.video %}{% include play-icon.html %}{% endif %}</span>{% endif %}
+  <span class="card-meta">{% if post.status %}<span class="badge">{{ post.status }}</span>{% endif %}{% if include.short_date %}{{ post.date | date: "%b %Y" }}{% else %}{% include post-meta.html post=post %}{% endif %}</span>
+  <span class="card-title">{{ post.title }}</span>
+  {% if post.excerpt %}<span class="card-text">{{ post.excerpt | strip_html | truncatewords: 24 }}</span>{% endif %}
+</a>

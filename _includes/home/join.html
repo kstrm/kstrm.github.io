@@ -1,0 +1,7 @@
+{% assign j = site.data.home.join %}
+<section class="wrap join-section">
+  <div class="join">
+    <div><h2>{{ j.title }}</h2><p>{{ j.text }}</p></div>
+    <a class="btn accent" href="{{ j.url | relative_url }}">{{ j.button }}</a>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<article class="wrap post">
+  <header class="page-head">
+    <span class="kicker">{% include post-meta.html post=page %}</span>
+    <h1>{{ page.title }}</h1>
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+  <nav class="post-nav" aria-label="More news">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>Older</span>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><span>Newer</span>{{ page.next.title }}</a>{% endif %}
+  </nav>
+  <p><a href="{{ '/news/' | relative_url }}">← All news</a></p>
+</article>

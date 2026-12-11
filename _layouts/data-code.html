@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<div class="wrap page">
+  <header class="page-head">
+    <span class="kicker">{{ page.kicker }}</span>
+    <h1>{{ page.heading }}</h1>
+    <p class="lead">{{ site.data.home.data_code.text }}</p>
+  </header>
+  {% include code-cards.html cards=site.data.home.data_code.cards %}
+  <div class="prose" style="margin-top:48px">
+    {{ content }}
+  </div>
+</div>

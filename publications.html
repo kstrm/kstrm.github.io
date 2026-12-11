@@ -1,0 +1,37 @@
+---
+title: Publications
+layout: default
+---
+{% assign pubs = site.data.publications %}
+{% assign years = pubs | group_by: "year" %}
+<div class="wrap page">
+  <header class="page-head split">
+    <div>
+      <span class="kicker">Publications</span>
+      <h1>Papers, data, and code.</h1>
+      <p class="lead">Journal articles and book chapters from the group, newest first. Many papers link to open data or code on GitHub.</p>
+    </div>
+    <nav class="year-jump" aria-label="Jump to year">
+      {% for y in years limit: 6 %}<a href="#y{{ y.name }}">{{ y.name }}</a>{% endfor %}
+      {% if years.size > 6 %}<a href="#earlier">Earlier</a>{% endif %}
+    </nav>
+  </header>
+
+  {% for y in years %}
+  {% if forloop.index == 7 %}<span id="earlier"></span>{% endif %}
+  <section class="pub-year" id="y{{ y.name }}">
+    <h2>{{ y.name }}</h2>
+    <div class="pub-list">
+      {% for p in y.items %}
+      <article class="pub">
+        <span class="pub-title">{{ p.title }}</span>
+        <span class="pub-cite">{{ p.authors }} <em>{{ p.journal }}</em>{% if p.details %}, {{ p.details }}{% endif %}</span>
+        {% if p.links %}
+        <span class="chips">{% for l in p.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</span>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>

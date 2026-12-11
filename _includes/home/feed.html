@@ -1,0 +1,37 @@
+{% assign f = site.data.home.feed %}
+<section class="wrap feed-section">
+  <div class="feed-main">
+    <div class="section-head">
+      <h2>{{ f.title }}</h2>
+      <span class="links">{% for s in site.social limit: 2 %}<a href="{{ s.url }}">{{ s.label }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</span>
+    </div>
+    <div class="masonry">
+      {% assign shown = 0 %}
+      {% for post in site.posts %}
+        {% assign skip = false %}
+        {% for c in f.skip_categories %}{% if post.categories contains c and post.tags contains "Project" %}{% elsif post.categories contains c %}{% assign skip = true %}{% endif %}{% endfor %}
+        {% if post.image and post.hide_from_feed != true and skip == false %}
+        <a class="tile" href="{{ post.url | relative_url }}">
+          <span class="tile-img">
+            <img src="{{ post.image | relative_url }}" alt="" loading="lazy">
+            {% if post.video %}{% include play-icon.html %}{% endif %}
+          </span>
+          <span class="tile-cap">{{ post.title }} · {{ post.date | date: "%b %Y" }}</span>
+        </a>
+        {% assign shown = shown | plus: 1 %}
+        {% if shown >= f.count %}{% break %}{% endif %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+  <aside class="news-list">
+    <h2>News</h2>
+    {% for post in site.posts limit: f.news_count %}
+    <a href="{{ post.url | relative_url }}">
+      <span class="meta">{% include post-meta.html post=post %}</span>
+      <span class="t">{{ post.title }}</span>
+    </a>
+    {% endfor %}
+    <a class="more" href="{{ '/news/' | relative_url }}">All news →</a>
+  </aside>
+</section>

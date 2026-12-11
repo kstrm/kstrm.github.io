@@ -1,0 +1,7 @@
+---
+layout: default
+---
+{% for block in site.data.home.sections %}
+  {% capture block_file %}home/{{ block }}.html{% endcapture %}
+  {% include {{ block_file }} %}
+{% endfor %}
