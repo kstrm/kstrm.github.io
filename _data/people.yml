@@ -30,6 +30,13 @@
         - "Email: [sschlottman25@vt.edu](mailto:sschlottman25@vt.edu)"
         - "BS Civil Engineering, Louisiana State University"
         - "Research: Settling velocity of mud flocs from clay-silt mixtures"
+    - name: "Maeve Storm"
+      role: "PhD Student"
+      photo: /assets/images/people/maeve-storm-2.jpg
+      details:
+        - "Email: [maevestorm@vt.edu](mailto:maevestorm@vt.edu)"
+        - "BS Environmental Engineering, Florida State University"
+        - "Research: Flocculation dynamics of estuarine mud"
 
 - group: "Past Students and Postdocs"
   people:
