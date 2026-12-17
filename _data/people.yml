@@ -24,23 +24,29 @@
         - "BS Mechanical Engineering, Virginia Tech"
         - "MS Mechanical Engineering, Virginia Tech"
         - "Research Topic: Synthetic Turbulence and Initiation of Particle Motion"
-    - name: "Stefanny Vanegas Moncayo"
+    - name: "Stephen Schlottman"
       role: "MS Student"
+      details:
+        - "Email: [sschlottman25@vt.edu](mailto:sschlottman25@vt.edu)"
+        - "BS Civil Engineering, Louisiana State University"
+        - "Research: Settling velocity of mud flocs from clay-silt mixtures"
+
+- group: "Past Students and Postdocs"
+  people:
+    - name: "Stefanny Vanegas Moncayo"
+      role: "MS 2026"
       photo: /assets/images/2025/03/Stefanny.jpg
       details:
         - "Email: [stefannyvm@vt.edu](mailto:stefannyvm@vt.edu)"
         - "BS Civil Engineering, University of Cuenca, Ecuador"
         - "Research Topic: Transport of mixed sands and gravel and resulting bed states"
     - name: "Jack Vasquez Witt"
-      role: "MS Student"
+      role: "MS 2025"
       photo: /assets/images/2025/03/Jack-Photo-1.jpg
       details:
         - "Email: [jackvasquezw@vt.edu](mailto:jackvasquezw@vt.edu)"
         - "BS Civil Engineering, Pontifical Catholic University of Ecuador"
         - "Research Topic: Transport of mixed sands and gravel and resulting bed states"
-
-- group: "Past Students and Postdocs"
-  people:
     - name: "Kristin Chilton"
       role: "NSF Earth Sciences Postdoctoral Fellow"
       photo: /assets/images/2021/10/IMG_1314.jpg
