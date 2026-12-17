@@ -10,6 +10,8 @@
   var BRANCH = 'master';
   var API = 'https://api.github.com';
   var PUBS_FILE = '_data/publications.yml';
+  var PEOPLE_FILE = '_data/people.yml';
+  var PERSON_MAX_SIDE = 1000;
   var CATEGORIES = ['News', 'People', 'Papers', 'Research', 'Outreach', 'Presentations', 'Video', 'Data', 'Experiments'];
   var LINK_LABELS = ['DOI', 'Data', 'Code', 'Data & Code', 'PDF', 'Video', 'Website'];
   var TOKEN_KEY = 'fsd-dashboard-token';
@@ -159,7 +161,8 @@
       if (!r[1].permissions || !r[1].permissions.push) throw new Error('This token can read the repository but not save to it. Give it "Contents: Read and write".');
       showWho(r[0].login);
       $('tabs').hidden = false;
-      show(location.hash.slice(1) || 'post');
+      var h = location.hash.slice(1);
+      show(['post', 'paper', 'posts', 'papers', 'people'].indexOf(h) >= 0 ? h : 'post');
     }).catch(function (e) {
       busy(); show('connect'); toast(esc(e.message), true);
     });
@@ -176,12 +179,15 @@
   // ------------------------------------------------------------ tabs
   function show(name) {
     if (!token) name = 'connect';
-    ['connect', 'post', 'paper', 'posts', 'papers'].forEach(function (v) { $('view-' + v).hidden = v !== name; });
-    document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === name); });
-    if (name !== 'connect' && location.hash.slice(1) !== name) history.replaceState(null, '', '#' + name);
+    if (name === 'person' && !people) name = 'people';
+    ['connect', 'post', 'paper', 'posts', 'papers', 'people', 'person'].forEach(function (v) { $('view-' + v).hidden = v !== name; });
+    var tab = name === 'person' ? 'people' : name;
+    document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === tab); });
+    if (name !== 'connect' && name !== 'person' && location.hash.slice(1) !== name) history.replaceState(null, '', '#' + name);
     if (name === 'posts') loadPosts();
     if (name === 'papers') loadPapers();
     if (name === 'post') loadPostNames();
+    if (name === 'people') loadPeople();
   }
   document.querySelectorAll('#tabs button').forEach(function (b) {
     b.onclick = function () { $('toast').hidden = true; show(b.dataset.tab); };
@@ -402,12 +408,13 @@
     }).catch(function (e) { busy(); toast(esc(e.message), true); });
   };
   // Resize to at most 1600 px on the long side, like the rest of the site
-  function shrink(file) {
+  function shrink(file, maxSide) {
+    maxSide = maxSide || MAX_SIDE;
     if (/gif|svg/.test(file.type)) return Promise.resolve({ blob: file, ext: file.type.indexOf('svg') >= 0 ? '.svg' : '.gif' });
     return new Promise(function (res, rej) {
       var img = new Image(), u = URL.createObjectURL(file);
       img.onload = function () {
-        var w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, MAX_SIDE / Math.max(w, h));
+        var w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, maxSide / Math.max(w, h));
         var png = file.type === 'image/png';
         if (k === 1 && (file.type === 'image/jpeg' || png) && file.size < 600000) { URL.revokeObjectURL(u); return res({ blob: file, ext: png ? '.png' : '.jpg' }); }
         var c = document.createElement('canvas');
@@ -831,6 +838,265 @@
     }).catch(function (e) { busy(); toast(esc(e.message), true); });
   };
 
+  // ------------------------------------------------------------ people
+  // _data/people.yml is a list of sections (groups), each with a list of people.
+  var peopleText = null;      // the file as it was when loaded (to spot changes made elsewhere)
+  var people = null;          // {head: [comment lines], groups: [{group, people: [{name, role, photo, details, extra}]}]}
+  var peopleDirty = 0;        // unpublished changes made on the list
+  var peoplePending = {};     // new photos: path -> {blob, url}
+  var editingPerson = null;   // {g, i} when editing someone already on the page
+  var personPhoto = null;     // {path, url}
+
+  function parsePeople(text) {
+    var out = { head: [], groups: [] }, g = null, p = null, inDetails = false;
+    text.replace(/\r/g, '').split('\n').forEach(function (l) {
+      var m;
+      if ((m = l.match(/^- group:\s*(.*)$/))) { g = { group: val(m[1]), people: [] }; out.groups.push(g); p = null; inDetails = false; }
+      else if (!g) out.head.push(l);
+      else if (/^\s+people:\s*$/.test(l)) { /* list starts */ }
+      else if ((m = l.match(/^\s+- name:\s*(.*)$/))) { p = { name: val(m[1]), role: '', photo: '', details: [], extra: [] }; g.people.push(p); inDetails = false; }
+      else if (p && /^\s+details:\s*$/.test(l)) inDetails = true;
+      else if (p && inDetails && (m = l.match(/^\s+- (.*)$/))) p.details.push(String(val(m[1])));
+      else if (p && (m = l.match(/^\s+(\w+):\s*(.*)$/))) {
+        inDetails = false;
+        if (m[1] === 'role' || m[1] === 'photo') p[m[1]] = String(val(m[2]));
+        else p.extra.push([m[1], m[2]]); // keep anything else exactly as it was
+      }
+    });
+    return out;
+  }
+  function buildPeople(d) {
+    var head = d.head.slice();
+    while (head.length && !head[head.length - 1].trim()) head.pop();
+    var L = head.length ? head.concat(['']) : [];
+    d.groups.forEach(function (g, gi) {
+      if (gi) L.push('');
+      L.push('- group: ' + q(g.group), '  people:');
+      g.people.forEach(function (p) {
+        L.push('    - name: ' + q(p.name), '      role: ' + q(p.role || ''));
+        if (p.photo) L.push('      photo: ' + (/^[\w\/.\-]+$/.test(p.photo) ? p.photo : q(p.photo)));
+        (p.extra || []).forEach(function (kv) { L.push('      ' + kv[0] + ': ' + kv[1]); });
+        if (p.details.length) { L.push('      details:'); p.details.forEach(function (x) { L.push('        - ' + q(x)); }); }
+      });
+    });
+    return L.join('\n') + '\n';
+  }
+  window.__people = { parse: parsePeople, build: buildPeople }; // for testing
+
+  function pastGroupIndex(from) {
+    var gs = people.groups, i;
+    for (i = 0; i < gs.length; i++) if (i !== from && /past|former|alum/i.test(gs[i].group)) return i;
+    return from === 0 ? Math.min(1, gs.length - 1) : 0;
+  }
+  function personImg(p) { return peoplePending[p.photo] ? peoplePending[p.photo].url : p.photo; }
+
+  function loadPeople(force) {
+    if (people && !force) return drawPeople();
+    $('people-list').innerHTML = '<p class="muted">Loading…</p>';
+    return readFile(PEOPLE_FILE).then(function (t) {
+      peopleText = t; people = parsePeople(t); peopleDirty = 0; peoplePending = {};
+      drawPeople();
+    }).catch(function (e) { toast(esc(e.message), true); });
+  }
+  function drawPeople() {
+    $('people-list').innerHTML = people.groups.map(function (g, gi) {
+      return '<section class="pgroup"><h2>' + esc(g.group) + ' <small>' + g.people.length + '</small></h2><ul class="list people-rows">' +
+        (g.people.length ? g.people.map(function (p, i) {
+          return '<li>' + (p.photo ? '<img class="pthumb" src="' + esc(personImg(p)) + '" alt="" loading="lazy">' : '<span class="pthumb ph">' + esc(p.name.charAt(0)) + '</span>') +
+            '<span class="what">' + esc(p.name) + '<small>' + esc(p.role) + '</small></span><span class="acts">' +
+            '<button data-act="up" data-g="' + gi + '" data-i="' + i + '" title="Move up"' + (i ? '' : ' disabled') + '>↑</button>' +
+            '<button data-act="down" data-g="' + gi + '" data-i="' + i + '" title="Move down"' + (i < g.people.length - 1 ? '' : ' disabled') + '>↓</button>' +
+            '<button data-act="move" data-g="' + gi + '" data-i="' + i + '">' + (gi === 0 ? 'Mark as past member' : 'Move…') + '</button>' +
+            '<button data-act="edit" data-g="' + gi + '" data-i="' + i + '">Edit</button></span></li>';
+        }).join('') : '<li class="muted">Nobody here.</li>') + '</ul></section>';
+    }).join('');
+    $('people-list').querySelectorAll('[data-act]').forEach(function (b) {
+      b.onclick = function () { personAction(b.dataset.act, +b.dataset.g, +b.dataset.i); };
+    });
+    $('people-bar').hidden = !peopleDirty;
+    $('people-bar-msg').textContent = peopleDirty + ' change' + (peopleDirty > 1 ? 's' : '') + ' not published yet';
+  }
+  function personAction(act, gi, i) {
+    var list = people.groups[gi].people;
+    if (act === 'edit') return editPerson(gi, i);
+    if (act === 'up' || act === 'down') {
+      var j = act === 'up' ? i - 1 : i + 1;
+      if (j < 0 || j >= list.length) return;
+      var t = list[i]; list[i] = list[j]; list[j] = t;
+      peopleDirty++; return drawPeople();
+    }
+    if (act === 'move') {
+      var p = list[i], dlg = $('past-dialog');
+      $('past-title').textContent = gi === 0 ? 'Mark ' + p.name + ' as a past member' : 'Move ' + p.name;
+      $('past-group').innerHTML = people.groups.map(function (g, k) { return k === gi ? '' : '<option value="' + k + '">' + esc(g.group) + '</option>'; }).join('');
+      $('past-group').value = String(pastGroupIndex(gi));
+      $('past-role').value = gi === 0 ? pastRole(p.role) : p.role;
+      dlg.returnValue = '';
+      dlg.onclose = function () {
+        if (dlg.returnValue !== 'ok') return;
+        var to = +$('past-group').value;
+        list.splice(i, 1);
+        p.role = $('past-role').value.trim();
+        people.groups[to].people.unshift(p); // newest first, like the rest of the page
+        peopleDirty++; drawPeople();
+      };
+      dlg.showModal();
+      $('past-role').select();
+    }
+  }
+  // "PhD Student" -> "PhD 2026", the style used for past members
+  function pastRole(role) {
+    var y = nyParts().year, r = String(role || '');
+    if (/ph\.?d/i.test(r)) return 'PhD ' + y;
+    if (/\bm\.?s\b|master/i.test(r)) return 'MS ' + y;
+    if (/undergrad|\bb\.?s\b/i.test(r)) return 'BS ' + y;
+    return r;
+  }
+  $('people-undo').onclick = function () {
+    if (confirm('Undo the changes on this list that are not published yet?')) loadPeople(true);
+  };
+  $('people-save').onclick = function () { publishPeople('Update people page', null); };
+
+  // Save the whole people file (plus any new photos) in one commit
+  function publishPeople(message, name) {
+    busy('Saving…');
+    return readFile(PEOPLE_FILE).then(function (now) {
+      if (now !== peopleText) {
+        var e = new Error('The People page was changed somewhere else since you opened it. Reload this page and make the change again.');
+        throw e;
+      }
+      var text = buildPeople(people), files = [{ path: PEOPLE_FILE, text: text }];
+      Object.keys(peoplePending).forEach(function (p) {
+        if (text.indexOf(p) >= 0) files.push({ path: p.slice(1), blob: peoplePending[p].blob });
+      });
+      return commit(message, files).then(function () { return text; });
+    }).then(function (text) {
+      busy();
+      peopleText = text; peopleDirty = 0; peoplePending = {};
+      show('people');
+      liveToast('The People page is updated.', location.origin + '/people/', name);
+    }).catch(function (e) { busy(); toast(esc(e.message), true); });
+  }
+
+  // ---- person form
+  function emailOf(details) {
+    for (var i = 0; i < details.length; i++) {
+      var m = details[i].match(/^\s*E-?mail:\s*(?:\[([^\]]+)\]\(mailto:[^)]*\)|<?([^\s<>]+@[^\s<>]+)>?)\s*$/i);
+      if (m) return { i: i, email: m[1] || m[2] };
+    }
+    return null;
+  }
+  function fillGroupSelect(sel) {
+    $('m-group').innerHTML = people.groups.map(function (g, k) { return '<option value="' + k + '">' + esc(g.group) + '</option>'; }).join('');
+    $('m-group').value = String(sel);
+  }
+  function setPersonPhoto(ph) {
+    personPhoto = ph;
+    $('m-photo-thumb').hidden = !ph;
+    if (ph) $('m-photo-thumb').src = ph.url;
+    $('m-photo-remove').hidden = !ph;
+    $('m-photo-pick').textContent = ph ? 'Change photo' : 'Choose a photo';
+    refreshPerson();
+  }
+  function readPerson() {
+    var details = $('m-details').value.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+    var email = $('m-email').value.trim();
+    if (email) details.unshift('Email: [' + email + '](mailto:' + email + ')');
+    return { name: $('m-name').value.trim(), role: $('m-role').value.trim(), photo: personPhoto ? personPhoto.path : '', details: details };
+  }
+  function refreshPerson() {
+    var p = readPerson();
+    $('pv-person').innerHTML = (personPhoto ? '<img src="' + esc(personPhoto.url) + '" alt="">' : '<span class="ph">' + esc((p.name || '?').charAt(0)) + '</span>') +
+      '<div><h3>' + esc(p.name || 'Name') + '</h3>' + (p.role ? '<span class="role">' + esc(p.role) + '</span>' : '') +
+      (p.details.length ? '<ul>' + p.details.map(function (d) { return '<li>' + inline(d) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
+  }
+  ['m-name', 'm-role', 'm-email', 'm-details'].forEach(function (id) { $(id).addEventListener('input', function () { personFormDirty = true; refreshPerson(); }); });
+  $('m-group').onchange = function () { personFormDirty = true; };
+  var personFormDirty = false;
+
+  function openPersonForm(p, gi) {
+    $('person-form').reset();
+    fillGroupSelect(gi);
+    var d = (p ? p.details : []).slice(), em = emailOf(d);
+    if (em) d.splice(em.i, 1);
+    $('m-name').value = p ? p.name : '';
+    $('m-role').value = p ? p.role : '';
+    $('m-email').value = em ? em.email : '';
+    $('m-details').value = d.join('\n');
+    setPersonPhoto(p && p.photo ? { path: p.photo, url: personImg(p) } : null);
+    $('person-heading').textContent = p ? 'Edit ' + p.name : 'Add a person';
+    $('person-save').textContent = p ? 'Publish changes' : 'Add to the page';
+    $('person-delete').hidden = !p;
+    personFormDirty = false;
+    show('person');
+    if (!p) $('m-name').focus();
+  }
+  function editPerson(gi, i) { editingPerson = { g: gi, i: i }; openPersonForm(people.groups[gi].people[i], gi); }
+  $('person-add').onclick = function () { editingPerson = null; openPersonForm(null, 0); };
+  $('person-back').onclick = function () {
+    if (personFormDirty && !confirm('Go back without saving this person?')) return;
+    show('people');
+  };
+  $('m-link').onclick = function () {
+    var ta = $('m-details'), s = ta.selectionStart, e = ta.selectionEnd, sel = ta.value.slice(s, e);
+    var url = prompt('Link address (https://…)');
+    if (!url) return;
+    if (!/^(https?:|mailto:|\/)/.test(url)) url = 'https://' + url;
+    var label = sel || 'Google Scholar';
+    ta.focus(); ta.setRangeText('[' + label + '](' + url + ')', s, e, 'end');
+    if (!sel) ta.setSelectionRange(s + 1, s + 1 + label.length);
+    personFormDirty = true; refreshPerson();
+  };
+
+  $('m-photo-pick').onclick = function () { $('m-photo-input').click(); };
+  $('m-photo-remove').onclick = function () { personFormDirty = true; setPersonPhoto(null); };
+  $('m-photo-input').onchange = function () {
+    var file = this.files[0];
+    this.value = '';
+    if (!file) return;
+    var folder = 'assets/images/people';
+    busy('Preparing photo…');
+    Promise.all([shrink(file, PERSON_MAX_SIDE), listDir(folder)]).then(function (r) {
+      busy();
+      var out = r[0], taken = r[1].map(function (f) { return f.name.toLowerCase(); }).concat(Object.keys(peoplePending).map(function (p) { return p.split('/').pop(); }));
+      var base = slugify($('m-name').value || file.name.replace(/\.[^.]+$/, '')).slice(0, 50) || 'person';
+      var name = base + out.ext, n = 2;
+      while (taken.indexOf(name) >= 0) name = base + '-' + (n++) + out.ext;
+      var path = '/' + folder + '/' + name;
+      peoplePending[path] = { blob: out.blob, url: URL.createObjectURL(out.blob) };
+      personFormDirty = true;
+      setPersonPhoto({ path: path, url: peoplePending[path].url });
+    }).catch(function () { busy(); alert('Could not read that photo. If it is an iPhone HEIC photo, export it as JPEG first.'); });
+  };
+
+  $('person-form').onsubmit = function (ev) {
+    ev.preventDefault();
+    var p = readPerson();
+    if (!p.name) return;
+    var to = +$('m-group').value;
+    if (editingPerson) {
+      var old = people.groups[editingPerson.g].people[editingPerson.i];
+      p.extra = old.extra || [];
+      if (to === editingPerson.g) people.groups[to].people[editingPerson.i] = p;
+      else { people.groups[editingPerson.g].people.splice(editingPerson.i, 1); people.groups[to].people.unshift(p); }
+    } else {
+      p.extra = [];
+      // New people go at the end of the current group (after the professor), at the top of other sections
+      if (to === 0) people.groups[0].people.push(p); else people.groups[to].people.unshift(p);
+    }
+    var wasEdit = !!editingPerson;
+    editingPerson = null; personFormDirty = false;
+    publishPeople((wasEdit ? 'Update person: ' : 'Add person: ') + p.name, wasEdit ? null : p.name);
+  };
+  $('person-delete').onclick = function () {
+    if (!editingPerson) return;
+    var p = people.groups[editingPerson.g].people[editingPerson.i];
+    if (!confirm('Remove ' + p.name + ' from the People page? (To keep them as a past member, use “Mark as past member” instead.)')) return;
+    people.groups[editingPerson.g].people.splice(editingPerson.i, 1);
+    editingPerson = null; personFormDirty = false;
+    publishPeople('Remove person: ' + p.name, null);
+  };
+
   // ------------------------------------------------------------ preview (small Markdown renderer)
   function inline(s) {
     s = esc(s);
@@ -864,7 +1130,7 @@
 
   // ------------------------------------------------------------ go
   window.addEventListener('beforeunload', function (e) {
-    if (Object.keys(pending).length || (!editingPost && $('p-body').value.trim() && !$('view-post').hidden)) { e.preventDefault(); e.returnValue = ''; }
+    if (Object.keys(pending).length || peopleDirty || personFormDirty || (!editingPost && $('p-body').value.trim() && !$('view-post').hidden)) { e.preventDefault(); e.returnValue = ''; }
   });
   resetPost();
   resetPaper();

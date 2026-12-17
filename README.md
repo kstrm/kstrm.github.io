@@ -11,8 +11,8 @@ pencil icon, make your change, and click **Commit changes**.
 
 ## Dashboard (the easy way)
 
-Go to **https://kstrm.github.io/admin/** to add or edit news posts and papers
-with a simple form, no GitHub editing needed:
+Go to **https://kstrm.github.io/admin/** to add or edit news posts, papers,
+and people with a simple form, no GitHub editing needed:
 
 - **New post**: title, text, photos (resized automatically), YouTube/Vimeo videos,
   cover picture, and a "research project" switch for the Research page.
@@ -20,6 +20,8 @@ with a simple form, no GitHub editing needed:
   by itself (from Crossref). Add links to the data and code, and they become buttons.
   You can also add a picture that shows only in the homepage "Newest paper" box.
 - **All posts / All papers**: open any existing post or paper to fix or delete it.
+- **People**: add someone (with photo), edit them, change the order, or click
+  **Mark as past member** to move them to the past members list.
 
 The first time, the page walks you through making a GitHub token (a key that only
 lets it save to this repository). It is stored only in that browser. Everything the
@@ -65,7 +67,7 @@ Open `_data/publications.yml`, copy one block, paste it at the top and edit it.
 The first entry is shown as "Newest paper" on the homepage.
 
 ### Update people
-Edit `_data/people.yml`. Move someone to past members by cutting their block and
+Use the People tab of the dashboard, or edit `_data/people.yml`. Move someone to past members by cutting their block and
 pasting it under "Past Students and Postdocs".
 
 ### Change the homepage

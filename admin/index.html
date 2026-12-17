@@ -26,6 +26,7 @@ sitemap: false
       <button data-tab="paper">New paper</button>
       <button data-tab="posts">All posts</button>
       <button data-tab="papers">All papers</button>
+      <button data-tab="people">People</button>
     </nav>
   </header>
 
@@ -214,7 +215,95 @@ sitemap: false
         <ul class="list" id="papers-list"><li class="muted">Loading…</li></ul>
       </div>
     </section>
+
+    <!-- ============ People ============ -->
+    <section id="view-people" class="view" hidden>
+      <div class="card">
+        <div class="head-row">
+          <h1>People</h1>
+          <div class="row tight">
+            <a class="btn ghost small" href="/people/" target="_blank">View page ↗</a>
+            <button type="button" class="btn primary small" id="person-add">+ Add a person</button>
+          </div>
+        </div>
+        <p class="muted small">Use ↑ ↓ to change the order. “Mark as past member” moves someone to the top of the past members list. Changes on this list go live when you click <b>Publish changes</b>.</p>
+        <div id="people-list"><p class="muted">Loading…</p></div>
+      </div>
+      <div class="savebar" id="people-bar" hidden>
+        <span id="people-bar-msg"></span>
+        <button type="button" class="btn ghost small" id="people-undo">Undo</button>
+        <button type="button" class="btn primary" id="people-save">Publish changes</button>
+      </div>
+    </section>
+
+    <section id="view-person" class="view" hidden>
+      <div class="split">
+        <form class="card" id="person-form" autocomplete="off">
+          <div class="head-row">
+            <h1 id="person-heading">Add a person</h1>
+            <button type="button" class="btn ghost small" id="person-back">← Back to the list</button>
+          </div>
+          <div class="grid2">
+            <label class="field">Name
+              <input id="m-name" required placeholder="Jane Doe">
+            </label>
+            <label class="field">Role <span class="muted">(e.g. PhD Student, or MS 2026)</span>
+              <input id="m-role" list="role-list" placeholder="PhD Student">
+            </label>
+          </div>
+          <div class="grid2">
+            <label class="field">Section of the page
+              <select id="m-group"></select>
+            </label>
+            <label class="field">Email <span class="muted">(optional)</span>
+              <input id="m-email" type="email" placeholder="name@vt.edu">
+            </label>
+          </div>
+          <div class="field">Photo <span class="muted">(shown as a tall rectangle; a portrait photo works best)</span>
+            <div class="paper-pic">
+              <img id="m-photo-thumb" class="person-thumb" alt="" hidden>
+              <button type="button" class="btn small" id="m-photo-pick">Choose a photo</button>
+              <button type="button" class="btn ghost small" id="m-photo-remove" hidden>Remove</button>
+              <input type="file" id="m-photo-input" accept="image/*" hidden>
+            </div>
+          </div>
+          <label class="field">Other lines <span class="muted">(one per line: degrees, research topic, thesis, links)</span>
+            <textarea id="m-details" rows="7" placeholder="BS Civil Engineering, Virginia Tech&#10;Research Topic: Mud flocculation in rivers"></textarea>
+          </label>
+          <p class="muted small">To add a link, put the cursor where it goes and click <button type="button" class="btn ghost small inline" id="m-link">+ Link</button></p>
+          <div class="row end">
+            <button type="button" class="btn danger" id="person-delete" hidden>Remove from the page</button>
+            <button type="submit" class="btn primary" id="person-save">Publish</button>
+          </div>
+        </form>
+
+        <aside class="card preview-card">
+          <span class="kicker">Preview</span>
+          <div class="people-grid pv-people"><article class="person" id="pv-person"></article></div>
+        </aside>
+      </div>
+    </section>
   </main>
+
+  <dialog id="past-dialog" class="dlg">
+    <form method="dialog">
+      <h2 id="past-title">Mark as past member</h2>
+      <label class="field">Move to
+        <select id="past-group"></select>
+      </label>
+      <label class="field">What it says under their name
+        <input id="past-role" placeholder="PhD 2026">
+      </label>
+      <p class="muted small">For example “PhD 2026” or “MS 2025”, like the other past members.</p>
+      <div class="row end">
+        <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn primary" value="ok">Move</button>
+      </div>
+    </form>
+  </dialog>
+  <datalist id="role-list">
+    <option value="PhD Student"><option value="MS Student"><option value="Undergraduate Student"><option value="Postdoctoral Researcher"><option value="Visiting Scholar"><option value="Visiting Student">
+  </datalist>
 
   <div class="overlay" id="busy" hidden><div class="spinner"></div><p id="busy-msg">Saving…</p></div>
 
