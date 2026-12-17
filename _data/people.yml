@@ -16,14 +16,6 @@
         - "[Google Scholar](https://scholar.google.com/citations?user=y5vfRTwAAAAJ&hl=en)"
         - "[ResearchGate](https://www.researchgate.net/profile/Kyle_Strom)"
         - "[OSF](https://osf.io/u56v7/)"
-    - name: "Brandon Dillon"
-      role: "PhD Student"
-      photo: /assets/images/2020/07/DSC_3292.jpg
-      details:
-        - "Email: [bdillon@vt.edu](mailto:bdillon@vt.edu)"
-        - "BS Mechanical Engineering, Virginia Tech"
-        - "MS Mechanical Engineering, Virginia Tech"
-        - "Research Topic: Synthetic Turbulence and Initiation of Particle Motion"
     - name: "Stephen Schlottman"
       role: "MS Student"
       details:
@@ -37,6 +29,21 @@
         - "Email: [maevestorm@vt.edu](mailto:maevestorm@vt.edu)"
         - "BS Environmental Engineering, Florida State University"
         - "Research: Flocculation dynamics of estuarine mud"
+    - name: "Brandon Dillon"
+      role: "PhD Student"
+      photo: /assets/images/2020/07/DSC_3292.jpg
+      details:
+        - "Email: [bdillon@vt.edu](mailto:bdillon@vt.edu)"
+        - "BS Mechanical Engineering, Virginia Tech"
+        - "MS Mechanical Engineering, Virginia Tech"
+        - "Research Topic: Synthetic Turbulence and Initiation of Particle Motion"
+    - name: "Sara Evans"
+      role: "MS Student"
+      photo: /assets/images/people/sara-evans.jpg
+      details:
+        - "Email: [sevans7@vt.edu](mailto:sevans7@vt.edu)"
+        - "BS Biology, Brigham Young University"
+        - "Research: Spatial-temporal distribution of mud in gravel bed creeks"
 
 - group: "Past Students and Postdocs"
   people:
