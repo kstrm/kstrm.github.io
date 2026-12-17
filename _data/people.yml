@@ -1,5 +1,6 @@
-# People page. Move someone from "Current group" to "Past members" by cutting
-# and pasting their block. Photos go in /assets/images/people/ (square works best).
+# People page. The easiest way to edit this is the People tab of the dashboard
+# at /admin/ (add people, mark them as past members, change the order).
+# Photos go in /assets/images/people/ (portrait photos work best).
 
 - group: "Current Group"
   people:
@@ -253,4 +254,3 @@
     - name: "Colton Keene"
       role: "BS Civil and Environmental Engineering, Virginia Tech"
       photo: /assets/images/2020/07/Colton.jpg
-

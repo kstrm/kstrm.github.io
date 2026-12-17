@@ -110,3 +110,22 @@ details.more summary { cursor: pointer; color: var(--accent); font-weight: 500; 
 .steps { padding-left: 22px; } .steps li { margin-bottom: 8px; }
 .paper-pic { display: flex; align-items: center; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
 .paper-pic img { width: 160px; height: 100px; object-fit: cover; border-radius: 10px; }
+
+/* people */
+.pgroup h2 { font-size: 20px; margin: 28px 0 4px; }
+.pgroup h2 small { font-size: 14px; font-weight: 400; color: var(--faint); margin-left: 6px; }
+.people-rows li { padding: 8px 0; }
+.pthumb { flex: 0 0 44px; width: 44px; height: 55px; object-fit: cover; object-position: center 25%; border-radius: 6px; background: var(--accent-soft); }
+.pthumb.ph { display: flex; align-items: center; justify-content: center; color: var(--accent); font-weight: 700; }
+.people-rows .acts { flex-wrap: wrap; justify-content: flex-end; }
+.list li .acts button:disabled { color: #ccc; cursor: default; }
+@media (max-width: 640px) { .people-rows li { flex-wrap: wrap; } .people-rows .acts { width: 100%; } }
+.savebar { position: sticky; bottom: 16px; margin-top: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--ink); color: #fff; border-radius: 999px; padding: 10px 12px 10px 22px; box-shadow: 0 6px 24px rgba(0,0,0,0.18); }
+.savebar span { flex: 1; font-weight: 500; }
+.savebar .btn.ghost { color: #fff; }
+.person-thumb { width: 96px !important; height: 120px !important; object-position: center 25%; }
+.pv-people { grid-template-columns: 1fr; margin-top: 12px; }
+.btn.inline { padding: 0 4px; vertical-align: baseline; }
+.dlg { border: 0; border-radius: var(--radius); padding: 24px 28px; width: min(480px, 92vw); box-shadow: 0 12px 48px rgba(0,0,0,0.25); }
+.dlg::backdrop { background: rgba(0,0,0,0.35); }
+.dlg h2 { font-size: 22px; margin: 0 0 16px; }
